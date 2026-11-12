@@ -2,27 +2,29 @@
     {
         "name": "System Design",
         "url": "/myblog/expertiseImages/old-library-building-svgrepo-com.svg",
-        "description": "I design systems using clean code principles finding a balance between code readability, reusability, testability, maintainability, and simplicity.",
+        "description": "My goal is to design scalable and reliable systems, understanding core concepts such as database design, load balancing, API design and strategies that are needed when required for each specific scenario.",
         "points": [
             "Knowledge in High-level architectures",
             "API design",
-            "Database Design"
+            "Database Design",
+            "Caching strategies"
         ]
     },
     {
         "name": "Architecture",
         "url": "/myblog/expertiseImages/analytics-svgrepo-com.svg",
-        "description": "I write code following the best practices taking advantage of good design patterns to ensure maintainable code. Using algorithms with reduced complexity to produce error-resistant, clean and readable code.",
+        "description": "I write code taking advantage of good design patterns to ensure maintainable code, finding a balance between readability, reusability, testability, maintainability, and simplicity. I also leverage algorithms and complexity analysis to produce error-resistant code.",
         "points": [
-            "Get the data foundation for data analysis.",
-            "Automated data extraction"
+            "Balance between manutebility and simplicity",
+            "Design Patterns"
         ]
     },
     {
         "name": "Web Design",
         "url": "/myblog/expertiseImages/browser-design-svgrepo-com.svg",
-        "description": "I like to build aestetics sites with good user experience (UX) with the focus on the data and information to be displayed.",
+        "description": "I like to build aestetics sites focusing on user experience (UX) rather than just functionality, with particular attention on the data and information being presented.",
         "points": [
+            "User Experience",
             "The data is the protagonist"
         ]
     },
@@ -41,7 +43,7 @@
     {
         "name": "Security",
         "url": "/myblog/expertiseImages/security-protection-key-svgrepo-com.svg",
-        "description": "I secure applications through authentication, encryption, input validation, and end-to-end data integrity. Making sure to respect security principles",
+        "description": "I secure applications through hands-on implementation and testing. Using appropriate authentication, using the right encryption libraries, input validation and checking data integrity.",
         "points": [
             "Confidenzialty",
             "Integrity",

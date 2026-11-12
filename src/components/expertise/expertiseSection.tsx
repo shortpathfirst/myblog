@@ -44,7 +44,7 @@ function ExpertiseSection() {
                     </tr>
                 </tbody>
             </table>
-            <h2 className={styles.cardsTitle}>My Expertise</h2>
+            <TitleBand>Expertise</TitleBand>
             <div className={styles.gridWrapper}>
                 {serviceList.map((service, i) => (
                     <ExpertiseCard
