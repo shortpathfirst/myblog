@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import TechModal from './techModal';
 import RadialDendrogram from '../d3/RadialDendogram';
 import techHierarchy from "@/content/techStack.json";
@@ -15,6 +15,8 @@ export type modalData = {
     progress: number;
 }
 
+const bubbleData = mapToGroupNode(techHierarchy);
+
 const TechFigure = () => {
 
     const [modalDescription, setmodalDescription] = useState<modalData | null>(null);
@@ -23,23 +25,11 @@ const TechFigure = () => {
     const figureSize = 950;
 
     // Open drawer
-    const handleOpendrawer = ({ title, description, imageUrl, progress }: modalData) => {
-
-        const isSameData = modalDescription?.title === title
-
-        if (isSameData) {
-            // Close the drawer if the same data is already open
-            setmodalDescription(null);
-        } else {
-            // Open or update the drawer with new data
-            setmodalDescription({
-                title: title,
-                description: description,
-                imageUrl: imageUrl,
-                progress: progress,
-            });
-        }
-    };
+    const handleOpendrawer = useCallback(({ title, description, imageUrl, progress }: modalData) => {
+        setmodalDescription(previous => previous?.title === title
+            ? null
+            : { title, description, imageUrl, progress });
+    }, []);
 
     return (
         <div className={styles.techFigure}>
@@ -64,7 +54,7 @@ const TechFigure = () => {
                     width={figureSize}
                     height={figureSize}
                     radialPositions={radialPositions}
-                    data={mapToGroupNode(techHierarchy)}
+                    data={bubbleData}
                     handleNodeClick={handleOpendrawer} />
             }
             <button

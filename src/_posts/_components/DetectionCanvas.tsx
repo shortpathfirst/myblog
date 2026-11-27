@@ -12,17 +12,7 @@ type Box = {
   color: string;
 };
 
-
-export default function DetectionCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const imageRef = useRef<HTMLImageElement | null>(null);
-
-  const [mode, setMode] = useState<"ssd" | "yolo">("ssd");
-  const [hoveredBox, setHoveredBox] = useState<number | null>(null);
-  const [boxes, setBoxes] = useState<Box[]>([]);
-  const [showPredictions, setShowPredictions] = useState(false);
-
-  const ssdPredictions: Box[] = [
+const ssdPredictions: Box[] = [
     {
       x: 327.6,
       y: 642.0,
@@ -41,7 +31,7 @@ export default function DetectionCanvas() {
     }
   ];
 
-  const yoloPredictions: Box[] = [
+const yoloPredictions: Box[] = [
     {
       x: 311,
       y: 629,
@@ -59,6 +49,15 @@ export default function DetectionCanvas() {
       color: "#db2777",
     },
   ];
+
+export default function DetectionCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const imageRef = useRef<HTMLImageElement | null>(null);
+
+  const [mode, setMode] = useState<"ssd" | "yolo">("ssd");
+  const [hoveredBox, setHoveredBox] = useState<number | null>(null);
+  const [boxes, setBoxes] = useState<Box[]>([]);
+  const [showPredictions, setShowPredictions] = useState(false);
 
   const getPredictions = useCallback(
     () => (mode === "ssd" ? ssdPredictions : yoloPredictions),

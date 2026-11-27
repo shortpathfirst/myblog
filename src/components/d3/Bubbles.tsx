@@ -26,12 +26,6 @@ type BubblesProps = {
     handleNodeClick: (node: modalData) => void
 
 }
-const Bubbles = ({ data, handleNodeClick, radialPositions, width = 950, height = 950 }: BubblesProps) => {
-    const m = 10; //Number of groups
-    const color = d3.scaleOrdinal(d3.range(m), d3.schemeCategory10);
-    const svgRef = useRef<SVGSVGElement | null>(null);
-    const initialized = useRef(false);
-
     const drag = (simulation: d3.Simulation<D3Node, undefined>) => {
         function dragstarted(event: d3.D3DragEvent<SVGCircleElement, D3Node, D3Node>, d: D3Node) {
             if (!event.active) simulation.alphaTarget(0.3).restart();
@@ -135,12 +129,15 @@ const Bubbles = ({ data, handleNodeClick, radialPositions, width = 950, height =
         return force;
     }
 
-    useEffect(() => {
-        if (!svgRef.current || !data || initialized.current)
-            return;
-        initialized.current = true;
+const Bubbles = ({ data, handleNodeClick, radialPositions, width = 950, height = 950 }: BubblesProps) => {
+    const svgRef = useRef<SVGSVGElement | null>(null);
 
-        const svg = d3.select(svgRef.current);
+    useEffect(() => {
+        const svgElement = svgRef.current;
+        if (!svgElement) return;
+
+        const color = d3.scaleOrdinal(d3.range(10), d3.schemeCategory10);
+        const svg = d3.select(svgElement);
 
         const nodes = d3.pack<GroupNode>()
             .size([width, height])
@@ -268,13 +265,9 @@ const Bubbles = ({ data, handleNodeClick, radialPositions, width = 950, height =
         });
         return () => {
             simulation.stop();
-            // Clear the SVG content to prevent accumulation
-            if (svgRef.current) {
-                d3.select(svgRef.current).selectAll("*").remove();
-            }
-            initialized.current = false;
+            svg.selectAll("*").interrupt().remove();
         };
-    }, [])
+    }, [data, handleNodeClick, radialPositions, width, height])
 
 
     return (

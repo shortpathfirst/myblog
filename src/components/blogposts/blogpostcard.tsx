@@ -18,8 +18,8 @@ type CardProps = {
 	href: string;
 	tags: Tag[];
 	cardStyle?: CardStyle;
-	appUrl?: string;
-	gitUrl?: string;
+	appUrl?: string; // Open project
+	gitUrl?: string; // Open github repo
 	layout?: CardLayout;
 }
 

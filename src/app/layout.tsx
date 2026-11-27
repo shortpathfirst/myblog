@@ -4,7 +4,8 @@ import "@/styles/globals.css";
 import "katex/dist/katex.min.css";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/footer/Footer";
-import { baseUrl } from "@/lib/constants";
+
+const siteUrl = "https://shortpathfirst.github.io/myblog";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,18 +25,19 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "My Portfolio Blog ",
   description: "Insights on Web Development, Data science & Personal Projects. Showcasing projects in data science, machine learning, and full-stack web development.",
   keywords: ["Data Science", "Web Development", "Machine Learning", "Python", "JavaScript", "Portfolio", "Next.js", "React"],
-  authors: [{ name: "Andrea Zcodingstudio", url: baseUrl }],
+  authors: [{ name: "Andrea Zcodingstudio", url: siteUrl }],
   openGraph: {
     title: "My Portfolio Blog",
     description: "Explore real-world projects and blog posts in data science and web development.",
-    url: baseUrl,
+    url: siteUrl,
     siteName: "My Portfolio Blog",
     images: [
       {
-        url: `${baseUrl}/preview.png`,
+        url: `${siteUrl}/preview.png`,
         width: 1200,
         height: 630,
         alt: "Portfolio Preview Image",
