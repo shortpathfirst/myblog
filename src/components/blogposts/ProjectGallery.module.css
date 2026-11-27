@@ -1,0 +1,126 @@
+.viewToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: calc(100% - 2rem);
+    max-width: 1264px;
+    margin: 0 auto 1rem;
+    color: #6b3d3d;
+}
+
+.projectCount {
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.viewSwitcher {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid rgba(165, 16, 16, 0.2);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 2px 8px rgba(90, 35, 35, 0.06);
+}
+
+.viewButton,
+.activeView {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2rem;
+    padding: 0.4rem 0.7rem;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.viewButton {
+    background: transparent;
+    color: #754747;
+}
+
+.viewButton:hover {
+    background: rgba(165, 16, 16, 0.08);
+}
+
+.activeView {
+    background: #a51010;
+    color: #fff;
+    box-shadow: 0 2px 5px rgba(165, 16, 16, 0.2);
+}
+
+.viewButton:focus-visible,
+.activeView:focus-visible {
+    outline: 3px solid rgba(165, 16, 16, 0.25);
+    outline-offset: 2px;
+}
+
+.projectContainer {
+    --grid-margin: 16px;
+    width: calc(100% - 2 * var(--grid-margin));
+    max-width: 1264px;
+    margin-inline: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+@media (min-width: 520px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 656px) {
+    .projectContainer,
+    .viewToolbar {
+        --grid-margin: 40px;
+        width: calc(100% - 2 * var(--grid-margin));
+    }
+
+    .grid {
+        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .projectContainer,
+    .viewToolbar {
+        --grid-margin: 64px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .viewToolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .viewSwitcher {
+        align-self: stretch;
+    }
+
+    .viewButton,
+    .activeView {
+        flex: 1;
+    }
+}

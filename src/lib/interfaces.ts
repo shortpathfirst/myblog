@@ -40,7 +40,8 @@ export type MetadataProject = {
 }
 export type ProjectsInfo = {
     metadata: MetadataProject;
-    url: string; //External Url of the project
+    url: string;
+    gitUrl?: string;
 }
 
 export interface TechStackData {

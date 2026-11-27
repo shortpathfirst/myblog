@@ -66,7 +66,8 @@
         }
       ]
     },
-    "url": "https://map-dashboard-27ze.vercel.app/"
+    "url": "https://map-dashboard-27ze.vercel.app/",
+    "gitUrl": "https://github.com/shortpathfirst/MapDashboard"
   },
   {
     "metadata": {
@@ -85,7 +86,8 @@
         }
       ]
     },
-    "url": "https://frutiger-project.vercel.app/"
+    "url": "https://frutiger-project.vercel.app/",
+    "gitUrl": "https://github.com/shortpathfirst/frutiger-project"
   },
   {
     "metadata": {
@@ -182,7 +184,8 @@
         }
       ]
     },
-    "url": "https://shortpathfirst.github.io/grid-palline/"
+    "url": "https://shortpathfirst.github.io/grid-palline/",
+    "gitUrl": "https://github.com/shortpathfirst/grid-palline"
   },
   {
     "metadata": {
@@ -205,7 +208,8 @@
         }
       ]
     },
-    "url": "https://github.com/shortpathfirst/search-visualizer"
+    "url": "https://github.com/shortpathfirst/search-visualizer",
+    "gitUrl": "https://github.com/shortpathfirst/search-visualizer"
   },
   {
     "metadata": {
@@ -232,7 +236,8 @@
         }
       ]
     },
-    "url": "https://shortpathfirst.github.io/judo-club/"
+    "url": "https://shortpathfirst.github.io/judo-club/",
+    "gitUrl": "https://github.com/shortpathfirst/judo-club"
   },
   {
     "metadata": {
@@ -247,6 +252,7 @@
         }
       ]
     },
-    "url": "https://github.com/shortpathfirst/Planarity"
+    "url": "https://github.com/shortpathfirst/Planarity",
+    "gitUrl": "https://github.com/shortpathfirst/Planarity"
   }
 ]

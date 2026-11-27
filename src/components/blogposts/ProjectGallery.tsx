@@ -1,0 +1,60 @@
+'use client'
+
+import { useState } from 'react'
+import { FiGrid, FiList } from 'react-icons/fi'
+import BlogPostCard from './blogpostcard'
+import { ProjectsInfo } from '@/lib/interfaces'
+import styles from './ProjectGallery.module.css'
+import filesvg from '@/assets/file.svg'
+
+
+const ProjectGallery = ({ projects }: { projects: ProjectsInfo[] }) => {
+    const [view, setView] = useState<'grid' | 'list'>('grid')
+
+    return (
+        <>
+            <div className={styles.viewToolbar}>
+                <span className={styles.projectCount}>{projects.length} projects</span>
+                <div className={styles.viewSwitcher} role="group" aria-label="Project layout">
+                    <button
+                        type="button"
+                        className={view === 'grid' ? styles.activeView : styles.viewButton}
+                        aria-pressed={view === 'grid'}
+                        onClick={() => setView('grid')}
+                    >
+                        <FiGrid aria-hidden="true" />
+                        <span>Grid</span>
+                    </button>
+                    <button
+                        type="button"
+                        className={view === 'list' ? styles.activeView : styles.viewButton}
+                        aria-pressed={view === 'list'}
+                        onClick={() => setView('list')}
+                    >
+                        <FiList aria-hidden="true" />
+                        <span>List</span>
+                    </button>
+                </div>
+            </div>
+
+            <div className={`${styles.projectContainer} ${styles[view]}`}>
+                {projects.map((post) => (
+                    <BlogPostCard
+                        key={post.metadata.title}
+                        imageSrc={post.metadata.thumbnail || filesvg}
+                        title={post.metadata.title}
+                        href={post.url}
+                        description={post.metadata.description}
+                        tags={post.metadata.tags}
+                        appUrl={post.url.includes('github.com') ? undefined : post.url}
+                        gitUrl={post.url.includes('github.com') ? post.url : post.gitUrl}
+                        cardStyle="project"
+                        layout={view}
+                    />
+                ))}
+            </div>
+        </>
+    )
+}
+
+export default ProjectGallery
