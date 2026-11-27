@@ -2,6 +2,7 @@ import fs from "fs";
 import path from 'path';
 import { join } from "path";
 import { BlogPost, MetadataBlog } from "./interfaces";
+import { isProd } from "./constants";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { compileMDX } from 'next-mdx-remote/rsc'
@@ -45,7 +46,7 @@ async function readMDXFile(filePath: string): Promise<{ metadata: MetadataBlog; 
   // const Demo = (await import(`@/_posts/`)).default
 
   const { frontmatter, content } = await compileMDX<MetadataBlog>({
-    source: rawContent,
+    source: isProd ? rawContent : rawContent.replace(/\/myblog/g, ''),
     components: await loadMDXComponents(),
     options: {
       parseFrontmatter: true,

@@ -2,7 +2,7 @@ import React from 'react'
 import styles from './infiniteScrolling.module.css'
 import Image from 'next/image'
 import qgisIcon from '@/assets/images/qgis-icon.png'
-
+import { getAssetPath } from '@/lib/constants'
 
 const techStack = [
     { "name": "HTML", "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
@@ -41,7 +41,7 @@ const InfiniteScrollingTech = () => {
             <div className={`${styles.scroll} ${styles.imgBox}`} style={{ '--time': `20s` } as React.CSSProperties}>
                 <div>
                     {techStack.map((tech, index) => (
-                        <Image key={`image-${index}`} height={50} width={50} src={tech.url} alt={tech.name} />
+                        <Image key={`image-${index}`} height={50} width={50} src={getAssetPath(tech.url)} alt={tech.name} />
                     ))}
 
                 </div>

@@ -6,7 +6,7 @@ import serviceList from '@/content/expertises.json'
 import TitleBand from '../header/titleBand';
 import ExpertiseCard from './expertiseCard/expertiseCard';
 import filesvg from '@/assets/file.svg'
-
+import { getAssetPath } from '@/lib/constants';
 
 function ExpertiseSection() {
     return (
@@ -54,7 +54,7 @@ function ExpertiseSection() {
                                 className={styles.logo}
                                 height={50}
                                 width={50}
-                                src={(service.url) || filesvg}
+                                src={getAssetPath(service.url) || filesvg}
                                 alt={service.name}
                             />
                         }
