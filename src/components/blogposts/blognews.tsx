@@ -5,7 +5,7 @@ import Link from 'next/link';
 import PageHeader from '../header/pageHeader';
 import BlogPostCard from './blogpostcard';
 import headerbackground from '@/assets/images/headerbackground.png'
-import filesvg from '@/assets/file.svg'
+import default_thumb from '@/assets/default_thumb.png'
 
 const BlogNews = async () => {
     const blogdata = (await getBlogPosts()).slice(0, 3);
@@ -22,7 +22,7 @@ const BlogNews = async () => {
                     blogdata.map((post, i) => (
                         <BlogPostCard
                             key={i}
-                            imageSrc={post.metadata.imageUrl ?? filesvg}
+                            imageSrc={post.metadata.imageUrl ?? default_thumb}
                             title={post.metadata.title}
                             href={`/blog/${post.slug}`}
                             description={post.metadata.description}

@@ -1,7 +1,7 @@
 
 import React, { CSSProperties } from 'react'
 import styles from './blogpostcard.module.css'
-import Image from 'next/image';
+import Image, { StaticImageData } from 'next/image';
 import { Tag } from '@/lib/interfaces';
 import Link from 'next/link';
 import { TechIcons } from '../techIcons/techIcons';
@@ -12,7 +12,7 @@ type CardStyle = "post" | "project"
 type CardLayout = "grid" | "list"
 
 type CardProps = {
-	imageSrc: string;
+	imageSrc: string | StaticImageData;
 	title: string;
 	description?: string;
 	href: string;

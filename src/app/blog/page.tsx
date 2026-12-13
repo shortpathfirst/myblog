@@ -1,4 +1,4 @@
-import filesvg from '@/assets/file.svg';
+import default_thumb from '@/assets/default_thumb.png';
 import blogabstract from '@/assets/images/blogabstract.png';
 import styles from '@/components/blogposts/blogpage.module.css';
 import BlogPostCard from '@/components/blogposts/blogpostcard';
@@ -29,7 +29,7 @@ const Page = async () => {
                     blogdata.map((post, i) => (
                         <BlogPostCard
                             key={i}
-                            imageSrc={post.metadata.imageUrl ?? filesvg}
+                            imageSrc={post.metadata.imageUrl ?? default_thumb}
                             title={post.metadata.title}
                             href={`/blog/${post.slug}`}
                             description={post.metadata.description}

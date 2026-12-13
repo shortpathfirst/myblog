@@ -5,7 +5,7 @@ import { FiGrid, FiList } from 'react-icons/fi'
 import BlogPostCard from './blogpostcard'
 import { ProjectsInfo } from '@/lib/interfaces'
 import styles from './ProjectGallery.module.css'
-import filesvg from '@/assets/file.svg'
+import default_thumb2 from '@/assets/default_thumb2.png'
 
 
 const ProjectGallery = ({ projects }: { projects: ProjectsInfo[] }) => {
@@ -41,7 +41,7 @@ const ProjectGallery = ({ projects }: { projects: ProjectsInfo[] }) => {
                 {projects.map((post) => (
                     <BlogPostCard
                         key={post.metadata.title}
-                        imageSrc={post.metadata.thumbnail || filesvg}
+                        imageSrc={post.metadata.thumbnail || default_thumb2}
                         title={post.metadata.title}
                         href={post.url}
                         description={post.metadata.description}

@@ -1,24 +1,28 @@
 [
-  {
+    {
     "metadata": {
-      "title": "Powerlifting analysis",
-      "description": "A deep analysis on a powerlifting dataset",
-      "thumbnail": "https://www.kaggle.com/static/images/logos/kaggle-logo-transparent.svg",
-      "date": "2026-02-01",
+      "title": "Portoflio Blog",
+      "description": "This personal blog to showcase project and blog posts",
+      "date": "2025-02-01",
       "tags": [
         {
-          "name": "Python",
-          "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+          "name": "NextJS",
+          "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
+        },
+        {
+          "name": "MDX",
+          "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/markdown/markdown-original.svg"
         }
       ]
     },
-    "url": "https://www.kaggle.com/code/shortpathfirst/powerliftinganalysis/"
+    "url": "https://shortpathfirst.github.io/myblog/",
+    "gitUrl": "https://github.com/shortpathfirst/myblog"
   },
   {
     "metadata": {
       "title": "Wine Leaf Analysis",
       "description": "A machine learning project for image segmentation",
-      "thumbnail": "https://www.kaggle.com/static/images/logos/kaggle-logo-transparent.svg",
+      "thumbnail": "/myblog/projectsthumbs/kaggle.svg",
       "date": "2025-02-01",
       "tags": [
         {
@@ -35,8 +39,8 @@
   },
   {
     "metadata": {
-      "title": "Crimes Belem",
-      "description": "An interactive react dashboard to display crimes data in the city of Belém Brasil",
+      "title": "Crimes Para'",
+      "description": "An interactive react dashboard to display crimes data in the nord of Brasil",
       "thumbnail": "/myblog/projectsthumbs/crime_thumbnail.png",
       "date": "2025-02-01",
       "tags": [
@@ -68,26 +72,6 @@
     },
     "url": "https://map-dashboard-27ze.vercel.app/",
     "gitUrl": "https://github.com/shortpathfirst/MapDashboard"
-  },
-  {
-    "metadata": {
-      "title": "Frutiger site",
-      "description": "A design site with chatbot to answer every question about it",
-      "thumbnail": "/myblog/projectsthumbs/frutiger_thumbnail.PNG",
-      "date": "2025-06-25",
-      "tags": [
-        {
-          "name": "React",
-          "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
-        },
-        {
-          "name": "Vite",
-          "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg"
-        }
-      ]
-    },
-    "url": "https://frutiger-project.vercel.app/",
-    "gitUrl": "https://github.com/shortpathfirst/frutiger-project"
   },
   {
     "metadata": {
@@ -157,7 +141,7 @@
   },
   {
     "metadata": {
-      "title": "Grid Palline",
+      "title": "Bracelet Maker",
       "description": "A bracelet making application.",
       "thumbnail": "/myblog/projectsthumbs/All_thumb.png",
       "date": "2025-01-01",
@@ -215,7 +199,7 @@
     "metadata": {
       "title": "JudoClub",
       "description": "A modern NextJS website for a judo club designed as a landing page for the club and to navigate about tecnhical resources about judo.",
-      "thumbnail": "/myblog/projectsthumbs/logo_judo.svg",
+      "thumbnail": "",
       "date": "2025-07-01",
       "tags": [
         {
