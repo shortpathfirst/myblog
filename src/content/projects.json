@@ -227,7 +227,7 @@
     "metadata": {
       "title": "Planarity Test",
       "description": "Graph visualization using networkx, planarity testing algorithms with p5.js and Typescript.",
-      "thumbnail": "",
+      "thumbnail": "/myblog/postimages/planarity/pieces.svg",
       "date": "2024-08-01",
       "tags": [
         {

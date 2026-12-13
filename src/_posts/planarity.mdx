@@ -2,15 +2,17 @@
 title: "Planarity test"
 date: "2024-06-08"
 description: "Implementing planarity testing algorithm"
+imageUrl: "/myblog/postimages/planarity/pieces.svg"
 tags: [
     { "name": "Typescript", "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" }
 ]
 ---
 
+
 # Planarity Test
 
 ## Kuratowski's Theorem
-A graph G is planar if and only if it does not contain a subdivision of \( K_(3,3) \) or \( K_5 \).
+A graph G is planar if and only if it does not contain a subdivision of K₃,₃ or \( K_5 \).
 
 ## Reduction
 - A graph is planar if and only if its **connected components** are planar.
@@ -27,16 +29,16 @@ A graph G is planar if and only if it does not contain a subdivision of \( K_(3,
 | | Edges are in the same class if there's a path between them that avoids the vertices of C |
 | Piece of G w.r.t. C | Subgraph induced by one of the above classes |
 | Attachment | Vertices of the piece that are also in C |
-| Separator Cycle | A cycle C is a separator if it has **at least two pieces** |
-| Interlacing | Two pieces are interlaced if they cannot be drawn on the same side of C without crossings (i.e., non-planar) |
+| Separator Cycle | A cycle C is a separator if G has **at least two pieces** with respect to C |
+| Interlacing | Two pieces are interlaced if they cannot be drawn on the same side of C without crossings (so they must be placed on opposite sides of C) |
 | Interlacement Graph | Graph where nodes are pieces and edges represent interlacing |
 
 >-  If G is planar, its interlacement graph is bipartite  
 >- In a biconnected graph, every piece has at least two attachments  
 >- **Separator Lemma**  
-A graph with a non-separator cycle (i.e., with only one piece) where that piece is not a simple path admits another separator cycle \( C' \) composed of a part of \( C \) and a path in the piece \( P' \).
+A graph with a non-separator cycle (i.e., with only one piece) where that piece is not a simple path admits another separator cycle \( C' \) composed of a part of \( C \) and a path in the piece \( P \).
 
-![Separator Lemma](/myblog/postimages/planarity/lemmaSeparatore.PNG)
+<img src="/myblog/postimages/planarity/lemmaSeparatore.PNG" alt="Separator Lemma" width="450" />
 
 ## Planarity Theorem
 > A biconnected graph G with a cycle C is planar if and only if:
@@ -45,11 +47,11 @@ A graph with a non-separator cycle (i.e., with only one piece) where that piece 
 
 ## Planarity Algorithm
 
-1. Given a graph G and a separator cycle C:  
+1. Given a biconnected graph G and a cycle C:  
    Calculate the pieces of G with respect to C.
 2. For each piece P:
    1. If P is an edge or a path, then \( P \cup C \) is planar.
-   2. If P is not a path, define a new graph \( P' \) and a new cycle separator \( C' \) in \( P' \) using the separator lemma.
+   2. If P is not a path, define a new graph \( P' = P \cup C \) and a new separator cycle \( C' \) in \( P' \) using the separator lemma.
    3. Recursively apply the algorithm to \( P' \) and \( C' \).
 3. If the recursive tests succeed for all pieces:
    1. Build the interlacement graph.
@@ -93,7 +95,7 @@ its attachments fall in [2i, 2i+2 mod 2k] for some i
 
 1. **Bipartite Check**  
 A bipartite graph's vertices can be split into two disjoint sets such that all edges connect vertices from different sets.
-    - Implemented using 2-coloring or DFS with coloring.
+    - Implemented using BFS with 2-coloring across all connected components.
 
 2. **Cycle Detection**
 3. **Piece Identification**
@@ -120,7 +122,7 @@ A bipartite graph's vertices can be split into two disjoint sets such that all e
 <tbody>
     <tr>
         <td><strong>IGraph</strong></td>
-        <td><strong>IVerted & IEdge</strong></td>
+        <td><strong>IVertex &amp; IEdge</strong></td>
     </tr>
      <tr>
 <td rowSpan="2">
@@ -152,13 +154,12 @@ interface IGraph{
 <td>
 
 ```ts
-interface IEdge{
+interface IVertex{
     getId():number;
-    getSource():IVertex;
-    getTarget():IVertex;
-    getOpposite(v1:IVertex):IVertex;
     getWeight():number;
     setWeight(value:number):void;
+    getLabel():string;
+    setLabel(value:String):void;
 }
 ```
 
@@ -185,7 +186,7 @@ interface IEdge{
 
 ## Splitting Graph into Pieces
 
-<img src="/myblog/postimages/planarity/pieces.svg" width={600}/>
+<img src="/myblog/postimages/planarity/pieces.svg" alt="Splitting Graph into Pieces" width="550" />
 
 ```ts
     public splitIntoPieces(cycle:IGraph):Set<IGraph>{
@@ -274,9 +275,9 @@ let path = pieceGraph.findPath(start,current,cycle);
 //Merge path and cycleSecond
 this.mergeGraph(cycleSecond,path);
 
-//Merge cycle and Piece to recursive call Planarity
+//Merge full cycle and Piece to keep the rest of cycle as a piece in the recursive call
 let recursiveGraph = new Graph();
-this.mergeGraph(recursiveGraph,cycleSecond);
+this.mergeGraph(recursiveGraph,cycle);
 this.mergeGraph(recursiveGraph,pieceGraph);
 
 let isPiecePlanar = this.testPlanarity(recursiveGraph,cycleSecond);
@@ -313,8 +314,8 @@ for(let cycleVertex of orderedCycle ){
 }
 
 let wrongStrings =["ibjb", "bjbi", "jbib", "bibj"];
-if(lastChar =='i' || lastChar =='j' && interlacedString.charAt(0)== lastChar){
-    interlacedString.substring(1);
+if((lastChar =='i' || lastChar =='j') && interlacedString.charAt(0)== lastChar){
+    interlacedString = interlacedString.substring(1);
 }
 if(interlacedString.length>4 || bcount >2){
     isInterlaced = true;
@@ -333,7 +334,7 @@ if(isInterlaced){
 
 ## Run Planarity Test
 
-<img src="/myblog/postimages/planarity/input.svg" width={600}/>
+<img src="/myblog/postimages/planarity/input.svg" alt="Input Graph" width="550" />
 
 ```ts
 console.log("Cyclic? ", cycle.isCyclic(v1));
@@ -345,4 +346,4 @@ console.log("Planarity test:", tester.testPlanarity(graph, cycle));
 // True
 ```
 
-<img src="/myblog/postimages/planarity/exampleOutput.svg" width={600}/>
+<img src="/myblog/postimages/planarity/exampleOutput.svg" alt="Example Output" width="550" />
