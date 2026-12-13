@@ -4,7 +4,7 @@ import React from 'react'
 import styles from './blogpage.module.css'
 import { TechIcons } from '../techIcons/techIcons';
 import Image from 'next/image'
-import pastelabstract from '@/assets/images/pastel-abstract.webp'
+import pastelabstract from '@/assets/images/pastel-abstract.png'
 
 const BlogPageHeader = ({ data }: { data: MetadataBlog }) => {
     return (
