@@ -51,7 +51,6 @@ const BlogPostCard = ({ imageSrc, title, href, description, tags, cardStyle = "p
 					width={400}
 					height={250}
 					className={styles.cardImg}
-					priority={true}
 				/>
 
 				<div className={styles.cardTitle}>

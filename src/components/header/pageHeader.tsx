@@ -15,8 +15,12 @@ const PageHeader = ({ backgroundImage, spanColor = "#8169eb", children }: Header
                 {children}
             </h1>
             <Image
-                className={styles.background} priority
-                src={backgroundImage} alt={"Abstract background"}/>
+                className={styles.background}
+                priority
+                fetchPriority="high"
+                src={backgroundImage}
+                alt={"Abstract background"}
+            />
         </div>
     );
 };

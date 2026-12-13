@@ -4,7 +4,7 @@ import styles from './blogpage.module.css'
 import Link from 'next/link';
 import PageHeader from '../header/pageHeader';
 import BlogPostCard from './blogpostcard';
-import headerbackground from '@/assets/images/headerbackground.png'
+import headerbackground from '@/assets/images/headerbackground.webp'
 import default_thumb from '@/assets/default_thumb.png'
 
 const BlogNews = async () => {

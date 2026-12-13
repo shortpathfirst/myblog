@@ -5,7 +5,7 @@ import styles from '@/components/blogposts/blogpage.module.css'
 import PageHeader from '@/components/header/pageHeader';
 import { Metadata } from 'next';
 import { ProjectsInfo } from '@/lib/interfaces';
-import projectabstract from '@/assets/images/projectabstract.png'
+import projectabstract from '@/assets/images/projectabstract.webp'
 import ProjectGallery from '@/components/blogposts/ProjectGallery';
 
 export const metadata: Metadata = {

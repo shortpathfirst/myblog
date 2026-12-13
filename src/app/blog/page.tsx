@@ -1,5 +1,5 @@
 import default_thumb from '@/assets/default_thumb.png';
-import blogabstract from '@/assets/images/blogabstract.png';
+import blogabstract from '@/assets/images/blogabstract.webp';
 import styles from '@/components/blogposts/blogpage.module.css';
 import BlogPostCard from '@/components/blogposts/blogpostcard';
 import PageHeader from '@/components/header/pageHeader';
