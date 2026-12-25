@@ -5,8 +5,8 @@
 .cardContainer {
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
-    --grid-margin: 8px;
-    gap: 8px;
+    --grid-margin: 12px;
+    gap: 12px;
     width: calc(100% - 2 * var(--grid-margin));
     max-width: 1264px;
     margin-inline: auto;
@@ -20,7 +20,7 @@
     }
 }
 
-@media (min-width: 520px) {
+@media (min-width: 640px) {
     .cardContainer {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -28,14 +28,14 @@
 
 @media (min-width: 656px) {
     .cardContainer {
-        --grid-margin: 40px;
-        gap: 24px;
+        --grid-margin: 24px;
+        gap: 20px;
     }
 }
 
 @media (min-width: 1024px) {
     .cardContainer {
-        --grid-margin: 64px;
+        --grid-margin: 32px;
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }

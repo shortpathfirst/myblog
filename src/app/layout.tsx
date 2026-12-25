@@ -58,7 +58,7 @@ export default function RootLayout({
       <body>
         <div style={{ "display": "flex", "flexDirection": "column", "minHeight": "100svh" }}>
           <Navbar></Navbar>
-          <main style={{ "flex": 1, scrollPaddingTop: '80px', }}>
+          <main style={{ flex: 1, width: "100%", minWidth: 0, scrollPaddingTop: '80px' }}>
             {children}
           </main>
           <Footer />

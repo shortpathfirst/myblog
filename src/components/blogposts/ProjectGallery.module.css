@@ -80,7 +80,7 @@
     gap: 1rem;
 }
 
-@media (min-width: 520px) {
+@media (min-width: 640px) {
     .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -89,19 +89,19 @@
 @media (min-width: 656px) {
     .projectContainer,
     .viewToolbar {
-        --grid-margin: 40px;
+        --grid-margin: 24px;
         width: calc(100% - 2 * var(--grid-margin));
     }
 
     .grid {
-        gap: 1.5rem;
+        gap: 1.25rem;
     }
 }
 
 @media (min-width: 1024px) {
     .projectContainer,
     .viewToolbar {
-        --grid-margin: 64px;
+        --grid-margin: 32px;
     }
 
     .grid {
