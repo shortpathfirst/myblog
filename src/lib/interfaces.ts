@@ -36,11 +36,12 @@ export type MetadataProject = {
     description: string;
     date: string;
     thumbnail?: string;
+    category?: string;
     tags: Tag[];
 }
 export type ProjectsInfo = {
     metadata: MetadataProject;
-    url: string;
+    url?: string;
     gitUrl?: string;
 }
 

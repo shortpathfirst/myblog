@@ -3,6 +3,7 @@ import path from 'path';
 import { join } from "path";
 import { BlogPost, MetadataBlog } from "./interfaces";
 import { isProd } from "./constants";
+import { resolveTags } from "./tags";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { compileMDX } from 'next-mdx-remote/rsc'
@@ -38,14 +39,19 @@ async function loadMDXComponents() {
   return components;
 }
 
+type RawMetadataBlog = Omit<MetadataBlog, 'tags'> & {
+  tags: string[];
+};
+
 // Read and parse a single MDX file using next-mdx-remote instead of gray-matter
 async function readMDXFile(filePath: string): Promise<{ metadata: MetadataBlog; content: ReactElement; }> {
   const rawContent = fs.readFileSync(filePath, 'utf-8');
+  const fileName = path.basename(filePath);
 
   // Dynamically import the TSX component from the posts folder
   // const Demo = (await import(`@/_posts/`)).default
 
-  const { frontmatter, content } = await compileMDX<MetadataBlog>({
+  const { frontmatter, content } = await compileMDX<RawMetadataBlog>({
     source: isProd ? rawContent : rawContent.replace(/\/myblog/g, ''),
     components: await loadMDXComponents(),
     options: {
@@ -64,7 +70,12 @@ async function readMDXFile(filePath: string): Promise<{ metadata: MetadataBlog; 
     }
   })
 
-  return { metadata: frontmatter as MetadataBlog, content };
+  const metadata: MetadataBlog = {
+    ...frontmatter,
+    tags: resolveTags(frontmatter.tags, `post "${fileName}"`),
+  };
+
+  return { metadata, content };
 }
 
 // Aggregate all blog post data

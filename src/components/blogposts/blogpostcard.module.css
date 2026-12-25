@@ -42,15 +42,28 @@
 
 .cardTitle {
     padding: 0;
+    margin: 1.2rem 0 0.75rem;
 }
 
 .cardTitle>h2 {
     font-size: 1.25rem;
     line-height: 1.5rem;
-    margin: 1.2rem 0;
+    margin: 0;
     font-weight: 700;
     color: var(--card-title-color, #043fad);
 
+}
+
+.cardCategory {
+    display: inline-block;
+    margin-top: 0.45rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
 }
 
 .cardDescription>p {
@@ -141,8 +154,12 @@
     max-height: 9rem;
 }
 
-.listCard .cardTitle>h2 {
+.listCard .cardTitle {
     margin: 0.15rem 0 0.6rem;
+}
+
+.listCard .cardTitle>h2 {
+    margin: 0;
 }
 
 .listCard .cardDescription>p {

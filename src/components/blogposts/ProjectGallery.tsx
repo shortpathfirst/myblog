@@ -43,11 +43,12 @@ const ProjectGallery = ({ projects }: { projects: ProjectsInfo[] }) => {
                         key={post.metadata.title}
                         imageSrc={post.metadata.thumbnail || default_thumb2}
                         title={post.metadata.title}
-                        href={post.url}
+                        category={post.metadata.category}
+                        href={post.url ?? post.gitUrl ?? '#'}
                         description={post.metadata.description}
                         tags={post.metadata.tags}
-                        appUrl={post.url.includes('github.com') ? undefined : post.url}
-                        gitUrl={post.url.includes('github.com') ? post.url : post.gitUrl}
+                        appUrl={post.url && !post.url.includes('github.com') ? post.url : undefined}
+                        gitUrl={post.url?.includes('github.com') ? post.url : post.gitUrl}
                         cardStyle="project"
                         layout={view}
                     />

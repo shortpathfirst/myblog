@@ -1,0 +1,106 @@
+{
+  "Python": {
+    "name": "Python",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+  },
+  "NextJS": {
+    "name": "NextJS",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
+  },
+  "MDX": {
+    "name": "MDX",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/markdown/markdown-original.svg"
+  },
+  "Tensorflow": {
+    "name": "Tensorflow",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg"
+  },
+  "React": {
+    "name": "React",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+  },
+  "Chart.js": {
+    "name": "Chart.js",
+    "url": ""
+  },
+  "ChakraUI": {
+    "name": "ChakraUI",
+    "url": ""
+  },
+  "Express": {
+    "name": "Express",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
+  },
+  "SQLite": {
+    "name": "SQLite",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg"
+  },
+  "Vite": {
+    "name": "Vite",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg"
+  },
+  "Java": {
+    "name": "Java",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+  },
+  "MongoDB": {
+    "name": "MongoDB",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
+  },
+  "Flask": {
+    "name": "Flask",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg"
+  },
+  "Axios": {
+    "name": "Axios",
+    "url": "https://axios-http.com/assets/logo.svg"
+  },
+  "Web Scraping": {
+    "name": "Web Scraping",
+    "url": ""
+  },
+  "Algorithms": {
+    "name": "Algorithms",
+    "url": ""
+  },
+  "SVG": {
+    "name": "SVG",
+    "url": ""
+  },
+  "CSS": {
+    "name": "CSS",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+  },
+  "Typescript": {
+    "name": "Typescript",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
+  },
+  "Plotly": {
+    "name": "Plotly",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/plotly/plotly-original.svg"
+  },
+  "Jupyter": {
+    "name": "Jupyter",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jupyter/jupyter-original-wordmark.svg"
+  },
+  "Javascript": {
+    "name": "Javascript",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+  },
+  "C++": {
+    "name": "C++",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg"
+  },
+  "D3": {
+    "name": "D3",
+    "url": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/d3js/d3js-plain.svg"
+  },
+  "Visualization": {
+    "name": "Visualization",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg"
+  },
+  "Data Science": {
+    "name": "Data Science",
+    "url": ""
+  }
+}
