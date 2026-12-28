@@ -3,6 +3,7 @@ import { getBlogPosts } from '@/lib/posts';
 import styles from './blogpage.module.css'
 import Link from 'next/link';
 import PageHeader from '../header/pageHeader';
+import BackgroundImage from '../backgroundImage/BackgroundImage';
 import BlogPostCard from './blogpostcard';
 import headerbackground from '@/assets/images/headerbackground.webp'
 import default_thumb from '@/assets/default_thumb.png'
@@ -12,8 +13,8 @@ const BlogNews = async () => {
 
     return (
         <section className={styles.newsSection}>
+            <BackgroundImage src={headerbackground} />
             <PageHeader
-                backgroundImage={headerbackground}
                 spanColor='#8169eb'>
                 A small section of <span>recent project</span>
             </PageHeader>

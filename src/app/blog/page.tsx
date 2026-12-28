@@ -3,6 +3,7 @@ import blogabstract from '@/assets/images/blogabstract.webp';
 import styles from '@/components/blogposts/blogpage.module.css';
 import BlogPostCard from '@/components/blogposts/blogpostcard';
 import PageHeader from '@/components/header/pageHeader';
+import BackgroundImage from '@/components/backgroundImage/BackgroundImage';
 import { getBlogPosts } from '@/lib/posts';
 import { Metadata } from 'next';
 // import { unstable_ViewTransition as ViewTransition } from 'react'
@@ -19,9 +20,8 @@ const Page = async () => {
     return (
         // <ViewTransition>
         <section className={styles.pageSection}>
-            <PageHeader
-                backgroundImage={blogabstract}
-                spanColor='#588ef3'>
+            <BackgroundImage src={blogabstract} />
+            <PageHeader spanColor='#588ef3'>
                 <span>Blog</span> page
             </PageHeader>
             <div className={styles.cardContainer}>

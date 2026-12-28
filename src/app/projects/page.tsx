@@ -3,6 +3,7 @@ import React from 'react'
 import { getProjectsData, } from '@/lib/projects';
 import styles from '@/components/blogposts/blogpage.module.css'
 import PageHeader from '@/components/header/pageHeader';
+import BackgroundImage from '@/components/backgroundImage/BackgroundImage';
 import { Metadata } from 'next';
 import { ProjectsInfo } from '@/lib/interfaces';
 import projectabstract from '@/assets/images/projectabstract.webp'
@@ -18,8 +19,8 @@ const Projects = () => {
 
     return (
         <section className={styles.pageSection}>
+            <BackgroundImage src={projectabstract} />
             <PageHeader
-                backgroundImage={projectabstract}
                 spanColor='#cd3232'>
                 <span>Project</span> page
             </PageHeader>

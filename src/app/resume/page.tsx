@@ -63,42 +63,6 @@ const Resume = () => {
             </div>
             {/* Content */}
             <div className={styles.resumeContent}>
-                {/* <section className={styles.section}>
-                    <h2 className={styles.heading}>Interests</h2>
-                    <hr className={styles.divider} />
-
-                    <p className={styles.intro}>
-                        My primary professional interests focus on combining software development
-                        with data-driven insights and visualization.
-                    </p>
-
-                    <ul className={styles.interestsList}>
-                        <li className={styles.interestCard}>
-                            <span className={styles.emoji}>👩🏻‍💻</span>
-                            <div className={styles.interestContent}>
-                                <strong> Software Engineering</strong>
-                                <p>Building scalable, efficient, and maintainable applications.</p>
-                            </div>
-                        </li>
-
-                        <li className={styles.interestCard}>
-                            <span className={styles.emoji}>📈</span>
-                            <div className={styles.interestContent}>
-                                <strong>Data Analysis</strong>
-                                <p>Extracting meaningful insights from complex datasets.</p>
-                            </div>
-                        </li>
-
-                        <li className={styles.interestCard}>
-                            <span className={styles.emoji}>🎨</span>
-                            <div className={styles.interestContent}>
-                                <strong>Data Visualization</strong>
-                                <p>Designing clear and impactful visual representations of data.</p>
-                            </div>
-                        </li>
-                    </ul>
-                </section> */}
-
                 <section className={styles.section}>
                     <h2 className={styles.heading}>Education</h2>
                     <hr />

@@ -5,7 +5,7 @@
   padding: 1rem;
   gap: 2rem;
 
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-family-roboto);
   font-weight: 400;
   font-style: normal;
   font-size: 16px;
@@ -197,7 +197,7 @@ Education
 Skills
 ===============
 */
-.tags code {
+.tags span {
   font-size: 0.9rem;
   padding: 0.25rem 0.5rem;
   border-radius: 6px;
@@ -254,40 +254,6 @@ Skills
   color: #111;
   white-space: nowrap;
 }
-
-/* 
-===============
-Interesting
-===============
-*/
-
-/* 
-.interestsList {
-  padding: 0;
-  margin: 0;
-}
-
-.interestCard {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
-  padding: 0.75rem;
-  border-radius: 10px;
-}
-
-.emoji {
-  font-size: 1.2rem;
-}
-
-.interestContent {
-  display: flex;
-  flex-direction: column;
-}
-
-.interestContent p {
-  margin: 0.2rem 0 0;
-} */
-
 
 /* 
 ===============
