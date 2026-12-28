@@ -1,5 +1,5 @@
 .navbar {
-    background-color: #dfeaf8;
+    background-color: var(--navbar-color);
     border-bottom: 1px solid #e5e7eb;
     padding: 0.75rem 1.5rem;
     position: sticky;
@@ -30,11 +30,10 @@
 }
 
 .title {
-    font-size: 1.5rem;
-    font-weight: 500;
-    font-family: 'Segoe UI', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 600;
     letter-spacing: 1px;
-    background: linear-gradient(to right, #6c63ff, #4ea3f1);
+    background: var(--blog-title-gradient);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -49,7 +48,7 @@
     bottom: -4px;
     width: 100%;
     height: 3px;
-    background-color: #4ea3f1;
+    background: var(--blog-title-gradient);
     border-radius: 2px;
     transform: scaleX(0);
     transition: transform 0.3s ease;
@@ -60,6 +59,10 @@
 }
 
 .title a {
+    text-decoration: none;
+}
+
+.title a:hover {
     text-decoration: none;
 }
 

@@ -20,8 +20,7 @@ const Projects = () => {
     return (
         <section className={styles.pageSection}>
             <BackgroundImage src={projectabstract} />
-            <PageHeader
-                spanColor='#cd3232'>
+            <PageHeader spanColor='var(--card-theme-project-title)'>
                 <span>Project</span> page
             </PageHeader>
 

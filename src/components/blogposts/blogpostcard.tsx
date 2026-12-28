@@ -1,5 +1,5 @@
 
-import React, { CSSProperties } from 'react'
+import React from 'react'
 import styles from './blogpostcard.module.css'
 import Image, { StaticImageData } from 'next/image';
 import { Tag } from '@/lib/interfaces';
@@ -32,24 +32,11 @@ const CATEGORY_COLORS: Record<string, string> = {
 	"Algorithms": "#db2777",
 }
 
-const CARD_THEMES: Record<CardStyle, { background: string; titleColor: string }> = {
-	post: {
-		background: "radial-gradient(circle, rgba(174, 238, 222, 0.4) 0%, rgba(150, 192, 255, 0.4) 100%)",
-		titleColor: "#043fad",
-	},
-	project: {
-		background: "radial-gradient(circle,rgba(219, 153, 81, 0.4) 0%, rgba(222, 115, 115, 0.4) 100%)",
-		titleColor: "#a51010",
-	},
-}
-
 const BlogPostCard = ({ imageSrc, title, category, href, description, tags, cardStyle = "post", appUrl, gitUrl, layout = "grid" }: CardProps) => {
-	const { background, titleColor } = CARD_THEMES[cardStyle]
-	const cardCssVars = { background, "--card-title-color": titleColor } as CSSProperties
 	const categoryColor = category ? (CATEGORY_COLORS[category] ?? "#4b5563") : undefined
 
 	return (
-		<article className={`${styles.card} ${layout === "list" ? styles.listCard : ""}`} style={cardCssVars}>
+		<article className={`${styles.card} ${cardStyle === "project" ? styles.projectCard : ""} ${layout === "list" ? styles.listCard : ""}`}>
 			<Link
 				href={href}
 				className={styles.cardContent}

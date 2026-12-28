@@ -21,7 +21,7 @@ const Page = async () => {
         // <ViewTransition>
         <section className={styles.pageSection}>
             <BackgroundImage src={blogabstract} />
-            <PageHeader spanColor='#588ef3'>
+            <PageHeader spanColor='var(--card-theme-post-title)'>
                 <span>Blog</span> page
             </PageHeader>
             <div className={styles.cardContainer}>

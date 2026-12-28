@@ -1,7 +1,7 @@
 import getFormattedDate from '@/lib/getFormattedDate';
 import { MetadataBlog } from '@/lib/interfaces';
 import React from 'react'
-import styles from './blogpage.module.css'
+import styles from './blogpageHeader.module.css'
 import { TechIcons } from '../techIcons/techIcons';
 import Image from 'next/image'
 import pastelabstract from '@/assets/images/pastel-abstract.png'

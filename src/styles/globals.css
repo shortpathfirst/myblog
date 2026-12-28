@@ -6,13 +6,19 @@
     /* Font resume */
     --font-family-roboto: var(--font-roboto), 'Roboto', 'Arial', sans-serif; 
 
-    /* Color plaette */
+    /* Color palette */
     --background: #fafafa;
     --blog-title-gradient: linear-gradient(to right, #6c63ff, #4ea3f1);
     --navbar-color:  #dfeaf8;
     --footer-color: #1d1d1d;
     --footer-font-color: #e7e7e7;
     --footer-font-color-header: #777;
+    /* TEXT SPAN COLOR */
+    --span-color:#8169eb;
+    --card-theme-post-background: radial-gradient(circle, rgba(174, 238, 222, 0.4) 0%, rgba(150, 192, 255, 0.6) 100%);
+    --card-theme-post-title: #588ef3;
+    --card-theme-project-background: radial-gradient(circle, rgba(219, 153, 81, 0.4) 0%, rgba(222, 115, 115, 0.6) 100%);
+    --card-theme-project-title: #cd3232;
 }
 
 body {
