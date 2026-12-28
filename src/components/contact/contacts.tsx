@@ -2,7 +2,7 @@ import React from 'react'
 import ContactForm from './contactForm'
 import styles from './contacts.module.css'
 import CodeTopBar from '../codeTopBar/codeTopBar'
-import { contacts } from '@/content/contacts'
+import { contactsInfo } from '@/content/contacts'
 import TitleBand from '../header/titleBand'
 
 const Contacts = () => {
@@ -21,7 +21,7 @@ const Contacts = () => {
                             <span>ME</span>
                         </div>
                         <div className={styles.csinfo}>
-                            CONTACT INFO : {contacts.email}
+                            CONTACT INFO : {contactsInfo.email}
                         </div>
 
                     </div>

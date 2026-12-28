@@ -1,4 +1,4 @@
-export const contacts = {
+export const contactsInfo = {
     email:"myemail@gmail.com",
     linkedin:"https://github.com/shortpathfirst",
     github:"https://github.com/shortpathfirst",

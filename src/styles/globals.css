@@ -1,11 +1,18 @@
 @import 'normalize.css';
 
 :root {
-    --background: #fafafa;
-    --foreground: #171717;
+    /* Font website */
     --font-family-base: var(--font-geist-sans), 'Arial', sans-serif;
-    --font-family-roboto: var(--font-roboto), 'Roboto', 'Arial', sans-serif;
-    --font-family-monospace: var(--font-geist-mono), 'Courier New', monospace;
+    /* Font resume */
+    --font-family-roboto: var(--font-roboto), 'Roboto', 'Arial', sans-serif; 
+
+    /* Color plaette */
+    --background: #fafafa;
+    --blog-title-gradient: linear-gradient(to right, #6c63ff, #4ea3f1);
+    --navbar-color:  #dfeaf8;
+    --footer-color: #1d1d1d;
+    --footer-font-color: #e7e7e7;
+    --footer-font-color-header: #777;
 }
 
 body {
