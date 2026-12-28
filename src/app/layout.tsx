@@ -12,6 +12,11 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
 const roboto = Roboto({
   variable: "--font-roboto",
   subsets: ["latin"],
@@ -49,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${roboto.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${roboto.variable}`}>
       <body>
         <div style={{ "display": "flex", "flexDirection": "column", "minHeight": "100svh" }}>
           <Navbar></Navbar>
