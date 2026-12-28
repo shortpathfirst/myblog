@@ -1,121 +1,131 @@
 ---
 title: "Crimes Dashboard"
 date: "2025-01-01"
-description: "Exploring deep learning algorithms for bracelet images"
-tags: ["React", "SQLite", "Chart.js"]
+description: "Explaining the process to present crimes data and building an interactive crimes dashboard."
+imageUrl: "/myblog/postimages/crimepost/dashboard/dash1.png"
+tags: ["React", "Python", "Chart.js","SQLite"]
+
 ---
+
 ## 1. Data collection
 The **Crime data** is obtained through the official site of statistics of Parà **[Consulta de Dados Estatísticos Criminais (CODEC)](https://codec.segup.pa.gov.br/)**
+The **geospatial data** is from **[IBGE](https://www.ibge.gov.br/)** in shapefile, cleaned with python and qgis.
+Some missing geospatial data can be obtained from [Openstreetmap](https://www.openstreetmap.org/) using their APIs.
+The **2022 Censo data** is from **[IBGE](https://www.ibge.gov.br/)** and is used to enrich the geojson file of each region of data from the 2022 Censo.
+
+<img alt="Parà Flag" width="200" src="/myblog/postimages/crimepost/Bandeira_do_Pará.svg.png"/>
+
+**Dataset Content**:
+  The dataset contains around 50,000 entries per year with 30 attributes. The attributes represent crime information and location
+  details, and they contain both categorical data and geographical location.
+  
+Data is composed by
+- **Geographic Information**: Bairros, Geograph coordinates, Location type.
+- **Temporal Information**: Date, hour, time.
+- **Crime Information**:C ategories, Method/weapon used, crime specification
+- **Victim Information**
+- **Perpetrator Information**
 
 ```csv
 CONSOLIDADO(S),ESPECIFICAÇÃO CRIME,MEIO EMPREGADO DEAC,MUNICÍPIO(S),BAIRRO(S),ANO DO FATO,MÊS DO FATO,RISP,AISP,DATA DO FATO,DIA DA SEMANA,HORA DO FATO,FAIXA 4 HORAS,FAIXA 12 HORAS,LATITUDE,LONGITUDE,DISTRITO,REGIÃO DE INTEGRAÇÃO,LOCAL DA OCORRÊNCIA,SEXO VÍTIMA,IDADE VÍTIMA,FAIXA ETÁRIA VÍTIMA,TIPO DE VÍTIMA,COR VÍTIMA,GRAU DE INSTRUÇÃO VÍTIMA,ESTADO CIVÍL VÍTIMA,SEXO AUTOR,IDADE AUTOR,COR AUTOR,GRAU DE RELACIONAMENTO
 ```
-<img src="/myblog/postimages/crimepost/process2.png" width="500"/>
 
 ----
-
-The **geospatial data** is from **[IBGE](https://www.ibge.gov.br/)** in shapefile, cleaned with python and qgis.
-Some missing geospatial data can be obtained from [Openstreetmap](https://www.openstreetmap.org/) using their APIs.
-
----
-
-The **2022 Censo data** is from **[IBGE](https://www.ibge.gov.br/)** and is used to enrich the geojson file of each region of data from the 2022 Censo.
-
----
-
 
 ## 2. Data Cleaning
 The raw data data gets cleaned:
 - Since the main goal is geospatial visualization, rows with missing latitude and longitude are removed.
-- Handling missing values and formats (Dates are formatted properly,etc..)
-- Incorrect polygons in shapefiles are corrected with qgis.
-
+- `DATA DO FATO` is another field that must be valid. Rows without a defined time period are removed.
+- Handling missing values and formats.
+- The region used for the analysis is reduced to the Bairros from IBGE for the municipality of Bélem. So any crime outside this boundary is removed for simplicity.
 
 ## 3. Data Transformation
 The data is transformed into a structured SQLite database. This format allows for efficient data access, quick querying, and seamless integration into the platform.
 The geospatial data is enriched with more features by aggregation and by position from the 2022 censo and with the crime data.
 
-## 4. Visualization: QGIS
-The geojsondata is loaded with qgis, a powerful tool to visualize, analyze geospatial data. Sectors data and a fishnet help to divide the problem to smaller section to then make a prediction.
-
-<img src='/myblog/postimages/crimepost/qgis/qgis3.PNG' width="800"/>
-
-
-## 5. Interactive Dashboard
-
-A web platform for navigating crime data, allowing users to explore `what` crimes occurred, `where` they happened, and `when` they took place. Users can filter and combine these parameters to view the data in a table or visualize patterns and relationships through interactive charts.
-<div style={{display:'flex', gap:'2rem', flexWrap:'wrap'}}>
-<img src='/myblog/postimages/crimepost/dashboard/bel1.PNG' width="500"/>
-<img src='/myblog/postimages/crimepost/dashboard/bel2.PNG' width="500"/>
-<img src='/myblog/postimages/crimepost/dashboard/bel3.PNG' width="500"/>
-<img src='/myblog/postimages/crimepost/dashboard/bel4.PNG' width="500"/>
-</div>
-
----
-
-# Data prediction
 <img src="/myblog/postimages/crimepost/process.jpg" width="500"/>
 
-## 6. Python analysis
+## 4. Visualization: QGIS
+The geojsondata is loaded with qgis, a powerful tool to visualize, analyze geospatial data. Sectors data and a fishnet help to divide the problem to smaller section to then make a prediction.
+By adding buildings, intersections we have a bigger picture of the region with a detailed explanation on the features on each crime hotspot.
+
+![](/myblog/postimages/crimepost/qgis_nazare.jpg)
+
+## 5. Data Analysis 🔎
+
+We will perform **exploratory data analysis** on crime data, **feature engineering** adding informations from different sources to extract insight and visualizating geospatial information. We will develop a model with the aim to assist in **understanding crime patterns** and potentially aid in preventive measures.
+
 ### EDA
 >**Data exploration** is done with to have a first look at the data to find patterns and to check if the data has something to tell to us like area that form clusters indicading populated area with high crimes, dangerous streets or crime organizations.
 
-<div style={{display:'flex', gap:'2rem', flexWrap:'wrap'}}>
-<img src='/myblog/postimages/crimepost/datainsight/Figure_1.png' height="400" width="400"/>
-<img src='/myblog/postimages/crimepost/datainsight/Figure_2.png' height="400"  width="400"/>
-<img src='/myblog/postimages/crimepost/datainsight/Figure_3.png' height="400"  width="400"/>
-<img src='/myblog/postimages/crimepost/datainsight/Figure_4.png' height="400"  width="400"/>
-</div>
 
-## Subdivide geojson with QGIS
->Each raster cell contains crime data and variables for the prediction
+### Where are the area of interest?
+Those are some of the common areas where crimes are concentrated, we can see the 2025 heatmap where we count the highest number of crimes.
+<img src='/myblog/postimages/crimepost/analysis/hotspots-heatmap.jpg' width="500"/>
 
-```txt
-QGIS Steps:
-
-1. Create fishnet for Belem
-2. Load Sector from PA_Setores2021.zip
-3. Load every feature (like OSM Bus data,etc..)
-4. Join attributes by Intersection with Fishnet 
-5. Make prediction
-```
-<div style={{ display: 'flex', justifyContent: 'center' }}>
-<img src='/myblog/postimages/crimepost/crime_proportion.png'  width="400"/>
-</div>
-# Modelling
-
-## Logistic Regression
-One useful model to create is the classification of cells by crime happening or not happening in a determed span of time.
-
-Using 
-```py
-y = {
-    1, # Cell with accident,
-    0 # Cell without accident
-}
-```
-
->LRM is used o to measure the relationships between the dependent variable and thepredictors. 
- The logistic regression model’s output is a predicted transformed logistic (logit)probability map with continuous values ranging from 0 to 1
-
-The inspiration is from a well structured study analyzing traffic accident in iran.
-
-<img src="/myblog/postimages/crimepost/Probability-map-based-on-logistic-regression-model.jpg" width="500"/>
-
-In this case:
-`KNN` and `Random Forest Classifier` outperformed the Logistic Regression with high precision suggesting fewer false alarms.
-
-### References
-<a id="1">[1]</a> (Pedestrian Road Traffic Accidents in Metropolitan Areas: GIS-Based Prediction Modelling of Cases in Mashhad, Iran)(https://www.researchgate.net/publication/372109711_Pedestrian_Road_Traffic_Accidents_in_Metropolitan_Areas_GIS-Based_Prediction_Modelling_of_Cases_in_Mashhad_Iran)
+DBSCAN helps identify geographical concentrations of criminal activity. I applied the algorithm separately to each year from 2022 to 2025 to identify and visualize the spatial distribution of individual crime incidents. 
+This approach makes it possible to determine which crimes are geographically concentrated and to identify specific areas that may require increased attention.
+By grouping incidents occurring in close proximity, the analysis highlights crime hotspots, making it easier for authorities to monitor recurring patterns, prioritize resources, and implement targeted prevention and intervention measures.
 
 
+![](/myblog/postimages/crimepost/analysis/clustering_yearly.jpg)
 
 
+### 🤖 Prediction and Modelling
+
+Having **Engineered features** like demographic, we compute a **target variable** like for example `crime rate` to train a regression or classification model on that variable and validate with a validation and test set of data.
 
 
-### Data analysis
-With an accuracy of `83%` given also the high amount of data spannig 3 years is successful predicting the type of crime given the crime variables used.
+**1. Crime Hotspot Prediction**  
+We already seen how clustering help us to see where are the areas of interest but the goal of clustering it's also ***predict where future crimes are likely to occur.***
 
-<img src='/myblog/postimages/crimepost/prediction.png' height="400"  width="400"/>
+Models: like (`K-Means`, `DBSCAN`), or even `heatmap` generation.
 
-But this result is caused by the high correlation of Crime type with Weapon used that determine crimes like "Roubo" and "Furto" rapresenting the majority of the dataset. The highly imbalanced data make the model guess the higher occurrences making the prediction unreliable.
+
+**2. Temporal Pattern Analysis**  
+Other than spatial prediction also temporal prediction to find daily/weekly/monthly crime trends it' an important topic.
+Time series forecasting tecniques like (`ARIMA`, `LSTM`), seasonality detection can help use for Resource allocation of the police based on crutial times of the day.
+
+**3. Socioeconomic Correlation**  
+
+What is particularly interesting is the possibility of conducting a cross-analysis of crime hotspots and census data to identify demographic patterns and socioeconomic factors that may contribute to criminal activity.
+
+![](/myblog/postimages/crimepost/censo.jpg)
+
+
+Explore how socioeconomic factors (unemployment, education, housing) relate to crime with models like `Linear Regression`, `PCA` using 2022 census data.
+
+
+We can compute risk features on each *bairro* and use models like `XGBoost regression` for predicting the index on future data:
+
+$$ \text{Crime Rate (per capita)} =\frac{\text{Total crimes in neighborhood over period}}{\text{Population of neighborhood}}$$
+
+
+$$ \text{Violence Proportion} =\frac{\text{Number of violent crimes}}{\text{Total Number of crimes}}$$
+
+**4. Location prediction**
+
+Predict **whether** a crime will happen in a certain area (e.g., sector or grid cell) based on features like time of day/week, Nearby points of interest, Population density, income levels.
+- **Creating grid for prediction** to match the phenomenon’s scale. If you’re modeling street-level risk, cells around 50–200 m are a common starting point in cities.
+A model like the logistic regression model’s output is a probability map(logit) with continuous values ranging from 0 to 1
+
+![](/myblog/postimages/crimepost/prediction.jpg)
+
+**Markov Chain**
+We can model crime sequences as transitions between locations (states). 
+It's mainly used for Sequential/spatial crime patterns, making the assumption that the next state depends only on the current. The main use is for **repeat offenders**, markow chain model crime data as a time series.
+
+
+## 6. Interactive Dashboard
+
+Finally after we understood the data and how it's shape it we can present to the public with an interactive dashboard.
+
+A web platform for navigating crime data, allowing users to explore `what` crimes occurred, `where` they happened, and `when` they took place. Users can filter and combine these parameters to view the data in a table or visualize patterns and relationships through interactive charts.
+
+The dashboard allow user to select one of the majors city of the state of Pará in the north of Brazil.
+
+![](/myblog/postimages/crimepost/dashboard/dash0.jpg)
+
+It will allow to navigate the city using `leaflet` map, filtering and selecting specific time ranges or restricting specific zones or crime types.
+
+![](/myblog/postimages/crimepost/dashboard/dash1.jpg)
