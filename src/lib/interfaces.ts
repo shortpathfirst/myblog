@@ -52,3 +52,19 @@ export interface TechStackData {
     imageUrl?: string;
     children?: TechStackData[];
 }
+
+
+// Expertise section
+export interface ExpertiseTechnology {
+    name: string;
+    description: string;
+    imageUrl?: string;
+}
+
+export interface ExpertiseItem {
+    name: string;
+    url: string;
+    description: string;
+    points: string[];
+    technologies?: ExpertiseTechnology[];
+}
