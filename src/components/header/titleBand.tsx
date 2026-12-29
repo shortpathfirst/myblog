@@ -1,5 +1,5 @@
 import React from 'react'
-import styles from './header.module.css'
+import styles from './pageHeader.module.css'
 
 const TitleBand = ({ children }: { children: string }) => {
     return (

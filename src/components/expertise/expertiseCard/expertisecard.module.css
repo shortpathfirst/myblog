@@ -6,7 +6,7 @@
   gap: 1rem;
   border-radius: 0.75rem;
   border: 1px solid #7192ec;
-  background: rgba(197, 220, 255, 0.4);
+  background: #c5dcff66;
   padding: 2rem;
   overflow: hidden;
   transition: transform 180ms ease, border-color 180ms ease;

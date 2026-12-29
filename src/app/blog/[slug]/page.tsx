@@ -1,7 +1,7 @@
 
 import { notFound } from 'next/navigation'
 import { getBlogPosts } from '@/lib/posts'
-import BlogPageHeader from '@/components/blogposts/blogpageHeader'
+import BlogPostHeader from '@/components/blogposts/blogPostHeader'
 import styles from '@/styles/mdx.module.css'
 import ProgressBar from '@/components/progressbar/progressBar'
 
@@ -73,7 +73,7 @@ export default async function Blog({ params }: BlogParams) {
         />
         <ProgressBar />
 
-        <BlogPageHeader data={post.metadata} />
+        <BlogPostHeader data={post.metadata} />
         
         <article className={styles.mdxContent} >
           {post.content}

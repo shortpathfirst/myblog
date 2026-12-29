@@ -18,19 +18,19 @@
 }
 
 .titleBand {
-    background-color: #dfeaf8;
+    background-color: var(--navbar-color);
     border-top: 15px double var(--background);
     border-bottom: 15px double var(--background);
     overflow: hidden;
     width: 100%;
     vertical-align: middle;
-    margin-bottom: 4rem;
-    margin-top: 4rem;
+    margin-bottom: 3rem;
+    margin-top: 3rem;
 }
 
 .gradientTitle {
     letter-spacing: 1px;
-    background: linear-gradient(to right, #6c63ff, #4ea3f1);
+    background: var(--blog-title-gradient);
     background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

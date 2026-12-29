@@ -1,12 +1,12 @@
 import getFormattedDate from '@/lib/getFormattedDate';
 import { MetadataBlog } from '@/lib/interfaces';
 import React from 'react'
-import styles from './blogpageHeader.module.css'
+import styles from './blogPostHeader.module.css'
 import { TechIcons } from '../techIcons/techIcons';
 import Image from 'next/image'
 import pastelabstract from '@/assets/images/pastel-abstract.png'
 
-const BlogPageHeader = ({ data }: { data: MetadataBlog }) => {
+const BlogPostHeader = ({ data }: { data: MetadataBlog }) => {
     return (
         <section className={styles.headerSection}>
             <div className={styles.herotitle}>
@@ -50,4 +50,4 @@ const BlogPageHeader = ({ data }: { data: MetadataBlog }) => {
     )
 }
 
-export default BlogPageHeader
+export default BlogPostHeader
