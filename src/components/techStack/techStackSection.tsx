@@ -1,7 +1,7 @@
 import React from 'react'
 import styles from './techStack.module.css'
 import TechFigure from './techFigure';
-import TitleBand from '../header/titleBand';
+// import TitleBand from '../header/titleBand';
 import PageHeader from '../header/pageHeader';
 
 const TechStackSection = () => {

@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import styles from './expertiseSection.module.css'
 import serviceList from '@/content/expertises.json'
-import TitleBand from '../header/titleBand';
+// import TitleBand from '../header/titleBand';
 import ExpertiseCard from './expertiseCard/expertiseCard';
 import filesvg from '@/assets/file.svg'
 import { getAssetPath } from '@/lib/constants';
