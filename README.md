@@ -1,19 +1,18 @@
-# myblog
+# Personal Blog
 
 [![Next.js](https://img.shields.io/github/package-json/dependency-version/shortpathfirst/myblog/next?logo=next.js&label=Next.js)](https://nextjs.org)
 [![GitHub last commit](https://img.shields.io/github/last-commit/shortpathfirst/myblog?logo=github)](https://github.com/shortpathfirst/myblog/commits/main)
 [![GitHub repo size](https://img.shields.io/github/repo-size/shortpathfirst/myblog?logo=github)](https://github.com/shortpathfirst/myblog)
 
 
-Personal blog & portfolio built with Next.js and MDX  — showcasing data science, web dev and ML projects.
+Personal blog & portfolio built with Next.js and using MDX  — showcasing data science, web dev and ML projects.
 
 ![Preview image](/public/preview.png)
 <sup>Open graph image</sup>
 
 ## Installation
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
-
+This is a [Next.js](https://nextjs.org) project
 First, run the development server:
 
 ```bash
@@ -28,16 +27,17 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+# Design
 ## Color Palette
 
-| Swatch | Role | Hex |
+| Swatch | Role | Color |
 | :---: | --- | --- |
-| ![#dfeaf8](https://img.shields.io/badge/-%20-dfeaf8?style=flat-square) | Background | `#dfeaf8` |
-| ![#6c63ff](https://img.shields.io/badge/-%20-6c63ff?style=flat-square) | Title | `#6c63ff` |
-| ![#4ea3f1](https://img.shields.io/badge/-%20-4ea3f1?style=flat-square) | Blog | `#4ea3f1` |
-| ![#00a3ff](https://img.shields.io/badge/-%20-00a3ff?style=flat-square) | Blog | `#00a3ff` |
-| ![#db9951](https://img.shields.io/badge/-%20-db9951?style=flat-square) | Projects | `#db9951` |
-| ![#fc4152](https://img.shields.io/badge/-%20-fc4152?style=flat-square) | Projects | `#fc4152` |
+| ![#fafafa](https://img.shields.io/badge/-%20-fafafa?style=flat-square) | Background | `#fafafa` |
+| ![#dfeaf8](https://img.shields.io/badge/-%20-dfeaf8?style=flat-square) | Navigation/background | `#dfeaf8` |
+| ![#588ef3](https://img.shields.io/badge/-%20-588ef3?style=flat-square) | Blog | `#588ef3` |
+| ![#cd3232](https://img.shields.io/badge/-%20-cd3232?style=flat-square) | Projects | `#cd3232` |
+
+
 
 ## Folder structure
 ```
@@ -60,7 +60,7 @@ src/
     └── globals.css       ← Design tokens & typography
 
 ```
-# MDX
+## MDX
 ```tsx
  let post = getBlogPosts().find((post) => post.slug === params.slug)
 
@@ -90,7 +90,7 @@ npm install next-mdx-remote
   - compatibility with `serialize()`
   - predictable MDX processing at build time
 
-# Remark Rehype
+### Remark Rehype
 | Tool     | Role                            | Example Use                                 |
 | -------- | ------------------------------- | ------------------------------------------- |
 | `remark` | Parses & transforms Markdown    | Add support for GitHub-style tables         |
