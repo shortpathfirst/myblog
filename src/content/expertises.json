@@ -2,12 +2,38 @@
     {
         "name": "System Design",
         "url": "/myblog/expertiseImages/old-library-building-svgrepo-com.svg",
-        "description": "My goal is to design scalable and reliable systems, understanding core concepts such as database design, load balancing, API design and strategies that are needed when required for each specific scenario.",
+        "description": "Building scalable, efficient, and maintainable applications. Understand core concepts such as database design, load balancing, API design and strategies that are needed when required for each specific scenario.",
         "points": [
-            "Knowledge in High-level architectures",
+            "High-level architecture",
             "API design",
-            "Database Design",
-            "Caching strategies"
+            "Database design"
+        ],
+        "technologies": [
+            {
+                "name": "SQLite",
+                "description": "Parameterized queries and local data integrity.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg"
+            },
+            {
+                "name": "PostgreSQL",
+                "description": "Relational database for structured, consistent data.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+            },
+            {
+                "name": "MongoDB",
+                "description": "Document-oriented NoSQL database for flexible schemas.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
+            },
+            {
+                "name": "Docker",
+                "description": "Containerization for consistent, portable deployments.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
+            },
+            {
+                "name": "AWS",
+                "description": "Cloud infrastructure and managed services.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
+            }
         ]
     },
     {
@@ -15,40 +41,163 @@
         "url": "/myblog/expertiseImages/analytics-svgrepo-com.svg",
         "description": "I write code taking advantage of good design patterns to ensure maintainable code, finding a balance between readability, reusability, testability, maintainability, and simplicity. I also leverage algorithms and complexity analysis to produce error-resistant code.",
         "points": [
-            "Balance between manutebility and simplicity",
-            "Design Patterns"
+            "Maintainability & simplicity",
+            "Design patterns"
+        ],
+        "technologies": [
+            {
+                "name": "TypeScript",
+                "description": "Static typing for safer, more maintainable codebases.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
+            },
+            {
+                "name": "Java",
+                "description": "Object-oriented design and structured application architecture.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+            },
+            {
+                "name": "Python",
+                "description": "Clean scripting, backend services, and modular workflows.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+            },
+            {
+                "name": "Git",
+                "description": "Version control, branching workflows, and code history.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+            }
         ]
     },
     {
         "name": "Web Design",
         "url": "/myblog/expertiseImages/browser-design-svgrepo-com.svg",
-        "description": "I like to build aestetics sites focusing on user experience (UX) rather than just functionality, with particular attention on the data and information being presented.",
+        "description": "I like to build aesthetics sites focusing on user experience (UX) rather than just functionality, with particular attention on the data and information being presented.",
         "points": [
             "User Experience",
             "The data is the protagonist"
+        ],
+        "technologies": [
+            {
+                "name": "React",
+                "description": "Component-based UI development.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+            },
+            {
+                "name": "Next.js",
+                "description": "Full-stack React framework with SSR and static generation.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg"
+            },
+            {
+                "name": "HTML5",
+                "description": "Semantic markup and accessible page structure.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+            },
+            {
+                "name": "CSS3",
+                "description": "Responsive mobile-first layouts and styling.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+            },
+            {
+                "name": "JavaScript",
+                "description": "Dynamic interactivity on the web.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+            },
+            {
+                "name": "Vite",
+                "description": "Fast frontend tooling and development server.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg"
+            }
         ]
     },
     {
         "name": "Data Analysis",
         "url": "/myblog/expertiseImages/coding-data-development-svgrepo-com.svg",
-        "description": "I prioritize deep understanding of the data through exploratory data analysis (EDA), data cleaning, and visualization techniques before applying machine learning or deep learning algorithms. This ensures that models are built on solid, well-understood foundations",
-        "points": []
+        "description": "Extracting meaningful insights from complex datasets. I prioritize deep understanding of the data through exploratory data analysis (EDA), data cleaning, and visualization techniques before applying machine learning or deep learning algorithms. This ensures that models are built on solid, well-understood foundations",
+        "points": [],
+        "technologies": [
+            {
+                "name": "Python",
+                "description": "Core language for data science and ML workflows.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+            },
+            {
+                "name": "Pandas",
+                "description": "Data cleaning, wrangling, and exploratory analysis.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg"
+            },
+            {
+                "name": "NumPy",
+                "description": "Fast numerical computing and array operations.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg"
+            },
+            {
+                "name": "Jupyter Lab",
+                "description": "Interactive notebooks for research and analysis.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg"
+            },
+            {
+                "name": "scikit-learn",
+                "description": "Classical ML, feature engineering, and evaluation."
+            },
+            {
+                "name": "TensorFlow",
+                "description": "Deep learning models and deployment pipelines.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg"
+            },
+            {
+                "name": "PyTorch",
+                "description": "Flexible deep learning experimentation framework.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg"
+            }
+        ]
     },
     {
         "name": "Visualization",
         "url": "/myblog/expertiseImages/presentation-chart-svgrepo-com.svg",
-        "description": "I create clear exploratory and explanatory visuals using tools like D3 to make data insightful with good data visualization principles allowing data to speak for themself and tell us a story.",
-        "points": []
+        "description": "Designing clear and impactful visual representations of data. Using visuals tools like D3 to make data insight with good data visualization principles allowing data to tell a story to comunicate information.",
+        "points": [],
+        "technologies": [
+            {
+                "name": "D3.js",
+                "description": "Custom, interactive data-driven visualizations.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/d3js/d3js-original.svg"
+            },
+            {
+                "name": "Plotly",
+                "description": "Interactive scientific and statistical charts.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/plotly/plotly-original.svg"
+            },
+            {
+                "name": "Chart.js",
+                "description": "Lightweight responsive charts for web apps."
+            },
+            {
+                "name": "ObservableHQ",
+                "description": "Interactive JS notebooks for exploring visuals.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/d3js/d3js-original.svg"
+            }
+        ]
     },
     {
         "name": "Security",
         "url": "/myblog/expertiseImages/security-protection-key-svgrepo-com.svg",
         "description": "I secure applications through hands-on implementation and testing. Using appropriate authentication, using the right encryption libraries, input validation and checking data integrity.",
         "points": [
-            "Confidenzialty",
+            "Confidentiality",
             "Integrity",
             "Availability",
-            "Autenticity"
+            "Authenticity"
+        ],
+        "technologies": [
+            {
+                "name": "Flask",
+                "description": "Secure Python APIs with validation and auth flows.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg"
+            },
+            {
+                "name": "Express",
+                "description": "Authentication middleware and hardened endpoints.",
+                "imageUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
+            }
         ]
     }
 ]
