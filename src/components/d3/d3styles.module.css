@@ -1,3 +1,26 @@
+.imageEffect image {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: scale 0.2s ease;
+}
+
 .imageEffect image:hover {
-    scale: 1.6;
+    scale: 1.35;
+}
+
+.bubbleNode {
+    cursor: grab;
+}
+
+.bubbleNode:active {
+    cursor: grabbing;
+}
+
+.bubbleNode circle {
+    transition: stroke-width 0.2s ease, filter 0.2s ease;
+}
+
+.bubbleNode:hover circle {
+    stroke-width: 3px;
+    filter: brightness(1.06);
 }

@@ -9,7 +9,6 @@ const TechStackSection = () => {
             <TitleBand>Tech Stack</TitleBand>
             <div className={styles.figure}>
                 <TechFigure />
-                <div className={styles.poweredby}><span>D3</span> Chart</div>
             </div>
         </section>
     )

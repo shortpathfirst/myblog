@@ -8,32 +8,54 @@
 
 .figure {
     position: relative;
+    width: min(100%, 720px);
     max-width: 100%;
 }
 
+.figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+.figureFooter {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    width: 100%;
+    background-color: #e5e7eb;
+    border-top: 1px solid #d1d5db;
+    cursor: default;
+}
+
 .poweredby {
-    position: absolute;
-    bottom: 0;
-    right: 0;
+    display: flex;
+    align-items: center;
     font-weight: 700;
-    font-size: calc(1vw + .4rem);
-    letter-spacing: -0.05em;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: black;
-    background-color: #f4f4f4;
-    border-radius: 25px;
-    padding: 0 1rem;
+    color: #334155;
+    padding: 0.65rem 1.25rem;
+    user-select: none;
 }
 
 .poweredby span {
-    color: orange;
+    color: #f97316;
+    margin-right: 0.25rem;
 }
 
 @media (max-width: 600px) {
     .poweredby {
-        font-size: 0.7rem;
+        font-size: 0.68rem;
+        padding: 0.5rem 0.9rem;
     }
 
+    .figureSwitch {
+        font-size: 0.78rem;
+        padding: 0.5rem 0.9rem;
+    }
 }
 
 @media (max-width: 1024px) {
@@ -50,18 +72,38 @@
 /* Tech Figure */
 .techFigure {
     position: relative;
-    border-radius: 80px;
+    border-radius: 80px 80px 0 0;
+    overflow: hidden;
     cursor: grab;
     background-color: #f4f4f4;
 }
 
 .figureSwitch {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    color: white;
+    color: #f8fafc;
+    font-size: 0.875rem;
     font-weight: 600;
-    background-color: #000000;
-    border-radius: 0 25px 0 0;
-    padding: 0.75rem 1.2rem;
+    letter-spacing: 0.02em;
+    background-color: #1f2937;
+    border: none;
+    border-right: 1px solid #334155;
+    padding: 0.65rem 1.35rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.figureSwitch span {
+    color: #93c5fd;
+}
+
+.figureSwitch:hover {
+    background-color: #111827;
+}
+
+.figureSwitch:active {
+    background-color: #0f172a;
+}
+
+.figureSwitch:focus-visible {
+    outline: 2px solid #4ea3f1;
+    outline-offset: -2px;
 }

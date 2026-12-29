@@ -2,6 +2,7 @@
 import React, { useEffect, useRef } from 'react'
 import * as d3 from 'd3'
 import { modalData } from '../techStack/techFigure';
+import styles from './d3styles.module.css';
 
 export interface GroupNode {
     group?: number;
@@ -23,120 +24,129 @@ type BubblesProps = {
         x: number;
         y: number;
     }>,
-    handleNodeClick: (node: modalData) => void
-
+    handleNodeClick: (node: modalData) => void,
+    onCanvasClick?: () => void
 }
-    const drag = (simulation: d3.Simulation<D3Node, undefined>) => {
-        function dragstarted(event: d3.D3DragEvent<SVGCircleElement, D3Node, D3Node>, d: D3Node) {
-            if (!event.active) simulation.alphaTarget(0.3).restart();
-            d.fx = d.x;
-            d.fy = d.y;
-        }
 
-        function dragged(event: d3.D3DragEvent<SVGCircleElement, D3Node, D3Node>, d: D3Node) {
-            d.fx = event.x;
-            d.fy = event.y;
-        }
+const drag = (simulation: d3.Simulation<D3Node, undefined>) => {
+    function dragstarted(event: d3.D3DragEvent<SVGGElement, D3Node, D3Node>, d: D3Node) {
+        if (!event.active) simulation.alphaTarget(0.3).restart();
+        d.fx = d.x;
+        d.fy = d.y;
+    }
 
-        function dragended(event: d3.D3DragEvent<SVGCircleElement, D3Node, D3Node>, d: D3Node) {
-            if (!event.active) simulation.alphaTarget(0);
-            d.fx = null;
-            d.fy = null;
-        }
+    function dragged(event: d3.D3DragEvent<SVGGElement, D3Node, D3Node>, d: D3Node) {
+        d.fx = event.x;
+        d.fy = event.y;
+    }
 
-        return d3.drag<SVGCircleElement, D3Node>()
-            .on("start", dragstarted)
-            .on("drag", dragged)
-            .on("end", dragended);
+    function dragended(event: d3.D3DragEvent<SVGGElement, D3Node, D3Node>, d: D3Node) {
+        if (!event.active) simulation.alphaTarget(0);
+        d.fx = null;
+        d.fy = null;
+    }
+
+    return d3.drag<SVGGElement, D3Node>()
+        .on("start", dragstarted)
+        .on("drag", dragged)
+        .on("end", dragended);
+};
+
+function centroid(nodes: D3Node[]) {
+    let x = 0;
+    let y = 0;
+    let z = 0;
+    for (const d of nodes) {
+        const k = d.r ** 2;
+        x += d.x * k;
+        y += d.y * k;
+        z += k;
+    }
+    return z === 0 ? { x: 0, y: 0 } : { x: x / z, y: y / z };
+}
+
+function getGroupCentroids(nodes: D3Node[]) {
+    return d3.groups(nodes, d => d.data.group).map(([group, groupNodes]) => {
+        const { x, y } = centroid(groupNodes);
+        const groupName = groupNodes[0].data.groupName ?? `Group ${group}`;
+        return { group, x, y, groupName };
+    });
+}
+
+function forceCollide() {
+    const alpha = 0.4; // fixed for greater rigidity
+    const padding1 = 2; // separation between same-color nodes
+    const padding2 = 6; // separation between different-color nodes
+    let nodes: D3Node[];
+    let maxRadius: number;
+
+    function force() {
+        const quadtree = d3.quadtree(nodes, d => d.x, d => d.y);
+        for (const d of nodes) {
+            const r = d.r + maxRadius;
+            const nx1 = d.x - r, ny1 = d.y - r;
+            const nx2 = d.x + r, ny2 = d.y + r;
+            quadtree.visit((q, x1, y1, x2, y2) => {
+                if (!q.length) {
+                    let qLeaf = q as d3.QuadtreeLeaf<D3Node> | null;
+                    do {
+                        if (qLeaf?.data && qLeaf.data !== d) {
+                            const minDist = d.r + qLeaf.data.r + (d.data.group === qLeaf.data.data.group ? padding1 : padding2);
+                            let x = d.x - qLeaf.data.x;
+                            let y = d.y - qLeaf.data.y;
+                            let l = Math.hypot(x, y);
+                            if (l > 0 && l < minDist) {
+                                l = (l - minDist) / l * alpha;
+                                d.x -= x *= l;
+                                d.y -= y *= l;
+                                qLeaf.data.x += x;
+                                qLeaf.data.y += y;
+                            }
+                        }
+                        qLeaf = qLeaf?.next ?? null;
+                    } while (qLeaf);
+                }
+                return x1 > nx2 || x2 < nx1 || y1 > ny2 || y2 < ny1;
+            });
+        }
+    }
+
+    force.initialize = (_: D3Node[]) => {
+        nodes = _;
+        maxRadius = (d3.max(nodes, d => d.r) ?? 0) + Math.max(padding1, padding2);
     };
 
-    function centroid(nodes: D3Node[]) {
-        let x = 0;
-        let y = 0;
-        let z = 0;
+    return Object.assign(force, { initialize: force.initialize });
+}
+
+function forceCluster() {
+    const strength = 0.2;
+    let nodes: D3Node[];
+
+    function force(alpha: number) {
+        const centroids = d3.rollup(nodes, centroid, d => d.data.group);
+        const l = alpha * strength;
         for (const d of nodes) {
-            const k = d.r ** 2;
-            x += d.x * k;
-            y += d.y * k;
-            z += k;
+            const { x: cx, y: cy } = centroids.get(d.data.group)!;
+            if (d.vx === undefined || d.vy === undefined) continue;
+            d.vx -= (d.x - cx) * l;
+            d.vy -= (d.y - cy) * l;
         }
-        return { x: x / z, y: y / z };
-    }
-    function forceCollide() {
-        const alpha = 0.4; // fixed for greater rigidity!
-        const padding1 = 2; // separation between same-color nodes
-        const padding2 = 6; // separation between different-color nodes
-        let nodes: D3Node[];
-        let maxRadius: number;
-
-        function force() {
-            const quadtree = d3.quadtree(nodes, d => d.x, d => d.y);
-            for (const d of nodes) {
-                const r = d.r + maxRadius;
-                const nx1 = d.x - r, ny1 = d.y - r;
-                const nx2 = d.x + r, ny2 = d.y + r;
-                quadtree.visit((q, x1, y1, x2, y2) => {
-                    if (!q.length) {
-                        let qLeaf = q as d3.QuadtreeLeaf<D3Node> | null;
-                        do {
-                            if (qLeaf?.data && qLeaf.data !== d) {
-                                const r = d.r + qLeaf.data.r + (d.data.group === qLeaf.data.data.group ? padding1 : padding2);
-                                let x = d.x - qLeaf.data.x;
-                                let y = d.y - qLeaf.data.y;
-                                let l = Math.hypot(x, y);
-                                if (l < r) {
-                                    l = (l - r) / l * alpha;
-                                    d.x -= x *= l;
-                                    d.y -= y *= l;
-                                    qLeaf.data.x += x;
-                                    qLeaf.data.y += y;
-                                }
-                            }
-                            qLeaf = qLeaf?.next ?? null;
-                        } while (qLeaf);
-                    }
-                    return x1 > nx2 || x2 < nx1 || y1 > ny2 || y2 < ny1;
-                });
-            }
-        }
-
-        force.initialize = (_: D3Node[]) => {
-            nodes = _;
-            maxRadius = d3.max(nodes, d => d.r)! + Math.max(padding1, padding2);
-        };
-
-        return Object.assign(force, { initialize: force.initialize });
     }
 
+    force.initialize = (_: D3Node[]) => { nodes = _; };
 
-    function forceCluster() {
-        const strength = 0.2;
-        let nodes: D3Node[];;
+    return force;
+}
 
-        function force(alpha: number) {
-            const centroids = d3.rollup(nodes, centroid, d => d.data.group);
-            const l = alpha * strength;
-            for (const d of nodes) {
-                const { x: cx, y: cy } = centroids.get(d.data.group)!;
-                if (!d.vx || !d.vy) break;
-                d.vx -= (d.x - cx) * l;
-                d.vy -= (d.y - cy) * l;
-            }
-        }
-
-        force.initialize = (_: D3Node[]) => nodes = _;
-
-        return force;
-    }
-
-const Bubbles = ({ data, handleNodeClick, radialPositions, width = 950, height = 950 }: BubblesProps) => {
+const Bubbles = ({ data, handleNodeClick, onCanvasClick, radialPositions, width = 950, height = 950 }: BubblesProps) => {
     const svgRef = useRef<SVGSVGElement | null>(null);
 
     useEffect(() => {
         const svgElement = svgRef.current;
         if (!svgElement) return;
 
-        const color = d3.scaleOrdinal(d3.range(10), d3.schemeCategory10);
+        const color = d3.scaleOrdinal<number, string>(d3.range(10), d3.schemeTableau10);
         const svg = d3.select(svgElement);
 
         const nodes = d3.pack<GroupNode>()
@@ -161,124 +171,94 @@ const Bubbles = ({ data, handleNodeClick, radialPositions, width = 950, height =
             .force("cluster", forceCluster())
             .force("collide", forceCollide());
 
-        // Only circles
-        // const node = svg.append("g")
-        //     .selectAll("circle")
-        //     .data(nodes)
-        //     .join("circle")
-        //     .attr("cx", d => d.x)
-        //     .attr("cy", d => d.y)
-        //     .attr("fill", d => color(d.data.group ?? 0))
-        //  // @ts-expect-error D3 Type error with call and drag
-        //     .call(drag(simulation));
-
         const node = svg.append("g")
-            .selectAll("g")
+            .selectAll<SVGGElement, D3Node>("g")
             .data(nodes)
             .join("g")
+            .attr("class", styles.bubbleNode)
             .attr("transform", d => `translate(${d.x},${d.y})`)
-            // @ts-expect-error D3 Type error with call and drag
-            .call(drag(simulation))  // drag applied to the group
-            .on('click', (_, { data }) => handleNodeClick(
-                {
-                    title: data.name || "No name",
-                    description: data.description || "",
-                    imageUrl: data.imageUrl || "",
-                    progress: data.value || 0
-                }
-            ))
+            .call(drag(simulation))
+            .on('click', (_, { data: nodeData }) => handleNodeClick({
+                title: nodeData.name || "No name",
+                description: nodeData.description || "",
+                imageUrl: nodeData.imageUrl || "",
+                progress: nodeData.value || 0
+            }));
 
-        node.append("circle")
-            .attr("r", d => d.r)
-            .attr("fill", d => color(d.data.group ?? 0));
+        const circles = node.append("circle")
+            .attr("r", 0)
+            .attr("fill", d => color(d.data.group ?? 0))
+            .attr("fill-opacity", 0.9)
+            .attr("stroke", "#fff")
+            .attr("stroke-width", 2);
 
         const imageRadiusFactor = 0.8;
 
         node.append("image")
             .attr("xlink:href", d => d.data.imageUrl ?? "")
-            .attr("x", d => -d.r * imageRadiusFactor)  // move top-left corner so center matches (0,0)
+            .attr("x", d => -d.r * imageRadiusFactor)
             .attr("y", d => -d.r * imageRadiusFactor)
             .attr("width", d => d.r * 2 * imageRadiusFactor)
             .attr("height", d => d.r * 2 * imageRadiusFactor)
+            .attr("preserveAspectRatio", "xMidYMid meet")
             .attr("clip-path", "circle()");
 
-        node.transition()
-            .delay(Math.random() * 500)
-            .duration(750)
-            .attrTween("r", d => {
-                const i = d3.interpolate(0, d.r);
-                return t => {
-                    d.r = i(t);
-                    return i(t).toString();
-                };
-            });
-        // Group the nodes by group
-        const groupNodes = d3.groups(nodes, d => d.data.group);
+        // Animate the rendered circles without mutating d.r used by physics/centroids
+        circles.transition()
+            .delay((_, i) => (i * 25) % 400)
+            .duration(650)
+            .ease(d3.easeCubicOut)
+            .attr("r", d => d.r);
 
-        // Compute centroid per group
-        const centroids = groupNodes.map(([group, groupNodes]) => {
-            const { x, y } = centroid(groupNodes);
-            // Get groupName from first node in group
-            const groupName = groupNodes[0].data.groupName ?? `Group ${group}`;
-            return { group, x, y, groupName };
-        });
-
-        // Append group labels
         const labels = svg.append("g")
+            .style("pointer-events", "none")
             .selectAll("text")
-            .data(centroids)
+            .data(getGroupCentroids(nodes), d => String((d as { group: number | undefined }).group))
             .join("text")
             .attr("x", d => d.x)
             .attr("y", d => d.y)
             .attr("text-anchor", "middle")
             .attr("dy", "0.35em")
-            .style("font-size", "24px")
+            .style("font-size", "22px")
             .style("font-weight", "600")
-            .style("fill", "#333")
-            .attr("stroke", "white")    //Add stroke to make it visible
-            .attr("stroke-width", 4)
-            .attr("paint-order", "stroke")
-            .attr("fill", "black")
+            .style("fill", "#1f2937")
             .style("user-select", "none")
-            .text(d => d.groupName)
-
+            .attr("stroke", "#fff")
+            .attr("stroke-width", 4)
+            .attr("stroke-linejoin", "round")
+            .attr("paint-order", "stroke")
+            .text(d => d.groupName);
 
         simulation.on("tick", () => {
-            // Singolar circle
-            // node
-            //     .attr("cx", d => d.x)
-            //     .attr("cy", d => d.y);
-            // With image
             node.attr("transform", d => `translate(${d.x},${d.y})`);
 
-            // Update label positions dynamically
-            const updatedCentroids = d3.groups(nodes, d => d.data.group)
-                .map(([group, groupNodes]) => {
-                    const { x, y } = centroid(groupNodes);
-                    return { group, x, y };
-                });
-
+            const updatedCentroids = getGroupCentroids(nodes);
             labels
-                .data(updatedCentroids)
+                .data(updatedCentroids, d => String((d as { group: number | undefined }).group))
                 .attr("x", d => d.x)
                 .attr("y", d => d.y);
         });
+
         return () => {
             simulation.stop();
             svg.selectAll("*").interrupt().remove();
         };
-    }, [data, handleNodeClick, radialPositions, width, height])
-
+    }, [data, handleNodeClick, radialPositions, width, height]);
 
     return (
         <svg
             ref={svgRef}
+            role="img"
+            aria-label="Interactive technology stack bubble chart"
             width="100%"
-            height={height * 0.8}
             viewBox={`0 0 ${width} ${height}`}
-        >
-        </svg>
-    )
-}
+            onClick={(event) => {
+                if (event.target === event.currentTarget && !event.defaultPrevented) {
+                    onCanvasClick?.();
+                }
+            }}
+        />
+    );
+};
 
-export default Bubbles
+export default Bubbles;

@@ -7,11 +7,6 @@ import { modalData } from '../techStack/techFigure';
 import styles from './d3styles.module.css'
 import filesvg from '@/assets/file.svg'
 
-// type TreeData = {
-//     name: string;
-//     imageUrl?: string;
-//     children?: TreeData[];
-// };
 type TreeData = TechStackData
 
 type RadialDendogramProps = {
@@ -19,21 +14,28 @@ type RadialDendogramProps = {
     height?: number;
     data: TechStackData,
     handleNodeClick: (node: modalData) => void,
-    setRadialPositions: (React.Dispatch<React.SetStateAction<Map<string, { x: number; y: number; }>>>),
+    onCanvasClick?: () => void,
+    setRadialPositions: React.Dispatch<React.SetStateAction<Map<string, { x: number; y: number }>>>,
 }
 
 const MARGIN = 60;
 const panOffset = 30;
 
-const degToRad = (deg: number) => (deg * 2 * Math.PI) / 360; // 360 → 2π
-const polarToCartesian = (angle: number, radius: number,) => {
-    const theta = (angle * Math.PI) / 180;
-    const x = radius * Math.cos(theta);
-    const y = radius * Math.sin(theta);
-    return { x, y };
+const degToRad = (deg: number) => (deg * Math.PI) / 180;
+const polarToCartesian = (angle: number, radius: number) => {
+    const theta = degToRad(angle);
+    return {
+        x: radius * Math.cos(theta),
+        y: radius * Math.sin(theta),
+    };
 }
 
-const RadialDendrogram = ({ data, handleNodeClick, setRadialPositions, width = 950, height = 950 }: RadialDendogramProps) => {
+const linksGenerator = d3
+    .linkRadial<d3.HierarchyPointLink<TreeData>, d3.HierarchyPointNode<TreeData>>()
+    .angle((node) => degToRad(node.x))
+    .radius((node) => node.y);
+
+const RadialDendrogram = ({ data, handleNodeClick, onCanvasClick, setRadialPositions, width = 950, height = 950 }: RadialDendogramProps) => {
 
     const svgRef = useRef<SVGSVGElement | null>(null);
     const groupRef = useRef<SVGGElement | null>(null);
@@ -50,8 +52,8 @@ const RadialDendrogram = ({ data, handleNodeClick, setRadialPositions, width = 9
             .scaleExtent([0.8, 5])
             .translateExtent([
                 [-width / 2 - panOffset, -height / 2 - panOffset],
-                [width + panOffset, height / 2 + panOffset]]
-            )
+                [width + panOffset, height / 2 + panOffset]
+            ])
             .on("zoom", (event) => {
                 group.attr("transform", event.transform);
             });
@@ -78,11 +80,10 @@ const RadialDendrogram = ({ data, handleNodeClick, setRadialPositions, width = 9
         return dendrogramGenerator(hierarchy);
     }, [hierarchy, width, height]);
 
-
     useEffect(() => {
         if (!dendrogram) return;
 
-        const newRadialPositions = new Map();
+        const newRadialPositions = new Map<string, { x: number; y: number }>();
 
         dendrogram.descendants().forEach(node => {
             const { x, y } = polarToCartesian(node.x - 90, node.y); // subtract 90 to align with top
@@ -92,16 +93,11 @@ const RadialDendrogram = ({ data, handleNodeClick, setRadialPositions, width = 9
         setRadialPositions(newRadialPositions);
     }, [dendrogram, setRadialPositions]);
 
-    const linksGenerator = d3
-        .linkRadial<d3.HierarchyPointLink<TreeData>, d3.HierarchyPointNode<TreeData>>()
-        .angle((node) => degToRad(node.x))
-        .radius((node) => node.y);
-
     const zoomToNode = (x: number, y: number) => {
         if (!zoomRef.current || !svgRef.current) return;
 
         const scale = 2;
-        // Shift left the zoom
+        // Shift left so the node stays visible next to the details modal
         const focusX = width / 4;   // 25% from the left
         const focusY = height / 2;  // still center vertically
 
@@ -110,60 +106,67 @@ const RadialDendrogram = ({ data, handleNodeClick, setRadialPositions, width = 9
             .scale(scale)
             .translate(-x, -y);
 
-
-        d3.select(svgRef.current).transition()
+        d3.select(svgRef.current)
             .transition()
             .duration(750)
             .call(zoomRef.current.transform, transform);
     };
 
     const allEdges = dendrogram.links().map((link, key) => {
-        // For the very first level, draw lines instead of radial links that would look bad at the root
+        const edgeKey = `${link.source.data.name}-${link.target.data.name}-${key}`;
+        // For the very first level, draw straight lines instead of radial links from the root
         if (link.source.depth === 0) {
             return (
                 <g
-                    key={link.source + "_" + link.target + key}
+                    key={edgeKey}
                     transform={`rotate(${link.target.x - 90})`}
                 >
-                    <line x1={0} y1={0} x2={link.target.y} y2={0} stroke="grey" />
+                    <line
+                        x1={0}
+                        y1={0}
+                        x2={link.target.y}
+                        y2={0}
+                        stroke="#94a3b8"
+                        strokeOpacity={0.65}
+                        strokeWidth={1.5}
+                    />
                 </g>
             );
         }
         return (
             <path
-                key={link.source + "_" + link.target + key}
+                key={edgeKey}
                 fill="none"
-                stroke="grey"
+                stroke="#94a3b8"
+                strokeOpacity={0.65}
+                strokeWidth={1.5}
                 d={linksGenerator(link) || undefined}
             />
         );
     });
 
     const allNodes = dendrogram.descendants().map((node, key) => {
-        const turnLabelUpsideDown = node.x > 180;
+        const isChildren = Boolean(node.children);
+        const uprightTransform = `rotate(${-node.x + 90}) translate(10,0)`;
 
         return (
             <g
-                key={node.id + `_${key}`}
+                key={`${node.depth}-${node.data.name}-${key}`}
                 transform={`rotate(${node.x - 90}) translate(${node.y})`}
-                style={{ cursor: "pointer" }}
-                onClick={() => {
-                    if (!node.children) {
+                style={{ cursor: isChildren ? "default" : "pointer" }}
+                onClick={isChildren ? undefined : () => {
+                    const { x, y } = polarToCartesian(node.x - 90, node.y); // subtract 90 to align with top
+                    zoomToNode(x, y);
 
-                        const { x, y } = polarToCartesian(node.x - 90, node.y); // subtract 90 to align with top
-                        zoomToNode(x, y);
-
-                        handleNodeClick({
-                            title: node.data.name || "",
-                            description: node.data.description || "",
-                            imageUrl: node.data.imageUrl || "",
-                            progress: node.data.level || 0,
-                        });
-                    }
+                    handleNodeClick({
+                        title: node.data.name || "",
+                        description: node.data.description || "",
+                        imageUrl: node.data.imageUrl || "",
+                        progress: node.data.level || 0,
+                    });
                 }}
-
             >
-                {node.children ?
+                {isChildren ? (
                     <rect
                         x={-80}
                         y={-4}
@@ -171,42 +174,35 @@ const RadialDendrogram = ({ data, handleNodeClick, setRadialPositions, width = 9
                         height={50}
                         rx={20}
                         ry={20}
-                        fill="url(#fadeGradient)" // <def> of gradient
-                        transform={node.children
-                            ? `rotate(${-node.x + 90}) translate(10,0)`
-                            : (turnLabelUpsideDown ? "rotate(180)" : "rotate(0)")}
-
-                    /> :
+                        fill="url(#fadeGradient)"
+                        transform={uprightTransform}
+                    />
+                ) : (
                     <image
                         href={node.data.imageUrl || filesvg.src}
                         x={-30}
                         y={-25}
                         width={60}
-                        height={40}
-                        transform={`rotate(${-node.x + 90}) translate(10,0)`}
-                        // transform={node.children
-                        //     ? `rotate(${-node.x + 90}) translate(10,0)`
-                        //     : (turnLabelUpsideDown ? "rotate(180)" : "rotate(0)")}
+                        height={60}
+                        transform={uprightTransform}
                         preserveAspectRatio="xMidYMid meet"
                     />
-                }
+                )}
 
                 <text
                     x={0}
                     y={22}
-                    transform={`rotate(${-node.x + 90}) translate(10,0)`}
-                    // transform={node.children
-                    //     ? `rotate(${-node.x + 90}) translate(10,0)`
-                    //     : (turnLabelUpsideDown ? "rotate(180)" : "rotate(0)")}
+                    transform={uprightTransform}
                     textAnchor="middle"
-                    fontSize={node.children ? 26 : 20}
-                    fill='#333'
-                    stroke='white'
-                    strokeWidth={5}
+                    fontSize={isChildren ? 24 : 18}
+                    fontWeight={isChildren ? 600 : 500}
+                    fill='#1f2937'
+                    stroke='#fff'
+                    strokeWidth={4}
                     paintOrder='stroke'
                     strokeLinejoin='round'
                     alignmentBaseline="middle"
-                    style={{ userSelect: 'none' }}
+                    style={{ userSelect: 'none', pointerEvents: 'none' }}
                 >
                     {node.data.name}
                 </text>
@@ -218,17 +214,22 @@ const RadialDendrogram = ({ data, handleNodeClick, setRadialPositions, width = 9
         <svg
             className={styles.imageEffect}
             ref={svgRef}
+            role="img"
+            aria-label="Interactive radial dendrogram of technology stack"
             width="100%"
-            height={height * 0.8}
             viewBox={`0 0 ${width} ${height}`}
+            onClick={(event) => {
+                if (event.target === event.currentTarget && !event.defaultPrevented) {
+                    onCanvasClick?.();
+                }
+            }}
         >
             <defs>
-                {/* Linear gradient for rect */}
                 <linearGradient id="fadeGradient" x1="0%" y1="50%" x2="100%" y2="50%">
-                    <stop offset="0%" style={{ stopColor: "white", stopOpacity: 0 }} />
-                    <stop offset="25%" style={{ stopColor: "black", stopOpacity: 0.2 }} />
-                    <stop offset="85%" style={{ stopColor: "black", stopOpacity: 0.2 }} />
-                    <stop offset="100%" style={{ stopColor: "white", stopOpacity: 0 }} />
+                    <stop offset="0%" style={{ stopColor: "#dfeaf8", stopOpacity: 0 }} />
+                    <stop offset="25%" style={{ stopColor: "#cbd5e1", stopOpacity: 0.45 }} />
+                    <stop offset="85%" style={{ stopColor: "#cbd5e1", stopOpacity: 0.45 }} />
+                    <stop offset="100%" style={{ stopColor: "#dfeaf8", stopOpacity: 0 }} />
                 </linearGradient>
             </defs>
             <g ref={groupRef} transform={`translate(${width / 2}, ${height / 2})`}>

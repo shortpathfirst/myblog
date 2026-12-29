@@ -31,6 +31,10 @@ const TechFigure = () => {
             : { title, description, imageUrl, progress });
     }, []);
 
+    const handleCloseModal = useCallback(() => {
+        setmodalDescription(null);
+    }, []);
+
     return (
         <div className={styles.techFigure}>
 
@@ -38,7 +42,7 @@ const TechFigure = () => {
                 modalDescription &&
                 <TechModal
                     data={modalDescription}
-                    handleCloseModal={() => setmodalDescription(null)} />
+                    handleCloseModal={handleCloseModal} />
             }
             {
                 figureType === "radial" &&
@@ -47,7 +51,8 @@ const TechFigure = () => {
                     height={figureSize}
                     setRadialPositions={setRadialPositions}
                     data={techHierarchy}
-                    handleNodeClick={handleOpendrawer} />}
+                    handleNodeClick={handleOpendrawer}
+                    onCanvasClick={handleCloseModal} />}
             {
                 figureType === "bubble" &&
                 <Bubbles
@@ -55,13 +60,18 @@ const TechFigure = () => {
                     height={figureSize}
                     radialPositions={radialPositions}
                     data={bubbleData}
-                    handleNodeClick={handleOpendrawer} />
+                    handleNodeClick={handleOpendrawer}
+                    onCanvasClick={handleCloseModal} />
             }
-            <button
-                className={styles.figureSwitch}
-                onClick={() => setFigureType((figure) => figure === "bubble" ? 'radial' : 'bubble')}>
-                <span>{figureType === "bubble" ? 'Radial' : 'Bubble'}</span> Chart
-            </button>
+            <div className={styles.figureFooter}>
+                <button
+                    type="button"
+                    className={styles.figureSwitch}
+                    onClick={() => setFigureType((figure) => figure === "bubble" ? 'radial' : 'bubble')}>
+                    <span>{figureType === "bubble" ? 'Radial' : 'Bubble'}</span> Chart
+                </button>
+                <div className={styles.poweredby}><span>D3</span> Chart</div>
+            </div>
         </div>
     );
 };
