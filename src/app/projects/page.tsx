@@ -18,7 +18,7 @@ const Projects = () => {
     const projectsData: ProjectsInfo[] = getProjectsData();
 
     return (
-        <section className={styles.pageSection}>
+        <section className={styles.pageSection} data-page="projects">
             <BackgroundImage src={projectabstract} />
             <PageHeader spanColor='var(--card-theme-project-title)'>
                 <span>Project</span> page

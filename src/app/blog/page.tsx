@@ -16,7 +16,7 @@ const Page = async () => {
     const blogdata = await getBlogPosts()
 
     return (
-        <section className={styles.pageSection}>
+        <section className={styles.pageSection} data-page="blog">
             <BackgroundImage src={blogabstract} />
             <PageHeader spanColor='var(--card-theme-post-title)'>
                 <span>Blog</span> page

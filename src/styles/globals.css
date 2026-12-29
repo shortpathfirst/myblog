@@ -8,6 +8,8 @@
 
     /* Color palette */
     --background: #fafafa;
+    --background-blog: #ebfaff;
+    --background-projects: #fdebeb;
     --blog-title-gradient: linear-gradient(to right, #6c63ff, #4ea3f1);
     --navbar-color:  #dfeaf8;
     --footer-color: #1d1d1d;
@@ -31,6 +33,14 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background: var(--background);
+}
+
+body:has([data-page="blog"]) {
+    background: var(--background-blog);
+}
+
+body:has([data-page="projects"]) {
+    background: var(--background-projects);
 }
 
 /* Adjusting navbar scroll */
