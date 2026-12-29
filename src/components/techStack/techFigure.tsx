@@ -70,7 +70,7 @@ const TechFigure = () => {
                     onClick={() => setFigureType((figure) => figure === "bubble" ? 'radial' : 'bubble')}>
                     <span>{figureType === "bubble" ? 'Radial' : 'Bubble'}</span> Chart
                 </button>
-                <div className={styles.poweredby}><span>D3</span> Chart</div>
+                <div className={styles.poweredby}>Build with <span>D3</span></div>
             </div>
         </div>
     );

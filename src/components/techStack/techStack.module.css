@@ -42,8 +42,9 @@
 }
 
 .poweredby span {
+    font-weight: 800;
     color: #f97316;
-    margin-right: 0.25rem;
+    margin-left: 0.25rem;
 }
 
 @media (max-width: 600px) {

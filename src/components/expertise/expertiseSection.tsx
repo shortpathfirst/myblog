@@ -12,7 +12,7 @@ import PageHeader from '../header/pageHeader';
 function ExpertiseSection() {
     return (
         <section className={styles.section} id='expertise'>
-            <TitleBand>What I Do</TitleBand>
+            {/* <TitleBand>What I Do</TitleBand>
             <table className={styles.expertiseTable}>
                 <thead>
                     <tr>
@@ -95,9 +95,9 @@ function ExpertiseSection() {
                     </tr>
                 </tbody>
             </table>
-            <TitleBand>Skills</TitleBand>
+            <TitleBand>Skills</TitleBand> */}
               <PageHeader
-                spanColor='#8169eb'>
+                spanColor='var(--expertise-span-color)'>
                  A quick overview of the <span>technologies and domains</span> I work with.
             </PageHeader>
             <div className={styles.cardsList}>
