@@ -6,8 +6,6 @@ import PageHeader from '@/components/header/pageHeader';
 import BackgroundImage from '@/components/backgroundImage/BackgroundImage';
 import { getBlogPosts } from '@/lib/posts';
 import { Metadata } from 'next';
-// import { unstable_ViewTransition as ViewTransition } from 'react'
-
 
 export const metadata: Metadata = {
     title: 'Blog posts page',
@@ -18,7 +16,6 @@ const Page = async () => {
     const blogdata = await getBlogPosts()
 
     return (
-        // <ViewTransition>
         <section className={styles.pageSection}>
             <BackgroundImage src={blogabstract} />
             <PageHeader spanColor='var(--card-theme-post-title)'>

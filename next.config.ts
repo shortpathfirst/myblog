@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
   basePath: isProd ? '/myblog' : '',
   // pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   experimental: {
-    viewTransition: true,
+    // viewTransition: true,
     mdxRs: false, // <-- HERE
   },
 };

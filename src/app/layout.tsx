@@ -4,6 +4,8 @@ import "@/styles/globals.css";
 import "katex/dist/katex.min.css";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/footer/Footer";
+// import { unstable_ViewTransition as ViewTransition } from "react";
+// import type {} from "react/experimental";
 
 const siteUrl = "https://shortpathfirst.github.io/myblog";
 
@@ -59,6 +61,7 @@ export default function RootLayout({
         <div style={{ "display": "flex", "flexDirection": "column", "minHeight": "100svh" }}>
           <Navbar></Navbar>
           <main style={{ flex: 1, width: "100%", minWidth: 0, scrollPaddingTop: '80px' }}>
+            {/* <ViewTransition>{children}</ViewTransition> */}
             {children}
           </main>
           <Footer />
