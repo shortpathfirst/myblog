@@ -42,16 +42,6 @@ const Resume = () => {
                 "Implementing image segmentation using U-Net implementation on a custom dataset ",
                 "<strong>Tools:</strong> Kaggle; Tensorflow; Labelbox;"
             ]
-        },
-        {
-            "name": "Judo-club",
-            "date": "May 2025",
-            "isSite": false,
-            "url": "https://shortpathfirst.github.io/judo-club/",
-            "descriptionList": [
-                "A modern NextJS website for a judo club designed as a landing page for the club and to navigate about tecnhical resources about judo.",
-                "Using <strong>MDX</strong> content management"
-            ]
         }
     ]
     return (
@@ -96,35 +86,41 @@ const Resume = () => {
                 </section>
 
                 <section className={styles.section}>
-                    <h2 className={styles.heading}>Expertise area</h2>
+                    <h2 className={styles.heading}>Something about me</h2>
                     <hr />
+                    <p>
+                        Computer Engineer with a passion for web development, data visualization, data analysis and machine learning.
+                        I enjoy working with data and designing simple and intuitive applications to visualize and communicate informations that are actually meaningful.
+                        Always learning and refining my skills through research and reading technical documentation of the tools i use.
+                    </p>
+                    <h2 className={styles.heading}>My development process</h2>
+                    <hr />
+                    <p>
+                        What i want from an application is to design the system to achieve the desired functionality, performance, and
+                        reliability.
+                        I prioritize clarity and usability, avoiding vibe coded caos and difficult to mantain projects.
+                    </p>
+                    <p>
+                        I like to apply design patterns and when necessary evaluate the algorithmic complexity to deliver efficient solutions.
+                        My approach is to develop robust code based on solid software design, emphasizing <strong>clean architecture, maintainability, and performance, </strong>
+                        qualities that really give value to the applications by following best practices to balance functionality with
+                        long-term sustainability.
+                    </p>
+                    <p>
+                        I gained experience from many projects in machine learning and data analysis from building the foundation through data collection and scraping to cleaning,
+                        performing Exploratory Data Analysis and building a predictive once the data is well understood.
+                        Creating interactive data visualizations that reveal patterns, communicate insights, and let the
+                        data speak through compelling visuals.
+                        Experimenting in deep learning for image analysis, CNNs including segmentation and pattern recognition.
+                    </p>
+                    <p>
+                        My primary professional interests focus on combining software development with data-driven insights and visualization.
+                    </p>
+                    <ul>
+                        <li><strong>📈 Data Analysis</strong> Extracting meaningful insights from complex datasets.</li>
+                        <li><strong>🎨 Data Visualization</strong> Designing clear and impactful visual representations of data.</li>
+                    </ul>
 
-                    <div>
-                        <p>
-                            Computer Engineer with a passion for web development, machine learning and data analysis.
-                            I enjoy working with data and designing applications simple and intuitive to visualize and communicate the informations that are actually meaningful.
-                            I prioritize clarity and usability, avoiding bloated code, vibe coding caos and
-                            difficult to mantain projects.
-                        </p>
-                        <p>
-                            Through my studies i built knowledge on system design to achieve the desired functionality, performance, and
-                            reliability. Always learning and refining my skills through research and reading technical documentation of the tools i use.
-                        </p>
-                        <p>
-                            When i code i apply design patterns when necessary and evaluate the algorithmic complexity to deliver efficient solutions.
-                            My approach is to develop robust code based on solid software design, emphasizing <strong>clean architecture,maintainability, and performance, </strong>
-                            qualities that really give value to the applications by following best practices to balance functionality with
-                            long-term sustainability.
-                        </p>
-                        <p>
-                            Proficient in machine learning and data analysis from building the foundation through data collection and scraping to cleaning,
-                            and performing Exploratory Data Analysis and building a predictive once the data is well understood.
-                            Creating insightful, interactive data visualizations that reveal patterns, communicate insights, and let the
-                            data speak through compelling visuals.
-                            Some experience in deep learning for image analysis, CNNs including segmentation and pattern recognition thanks to some of my personal projects.
-                        </p>
-
-                    </div>
                 </section>
 
                 <section className={styles.section}>
