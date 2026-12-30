@@ -1,7 +1,7 @@
 import default_thumb from '@/assets/default_thumb.png';
 import blogabstract from '@/assets/images/blogabstract.webp';
-import BlogPostCard from '@/components/blogposts/blogpostcard';
-import CardGrid from '@/components/blogposts/CardGrid';
+import BlogPostCard from '@/components/blogPostCard/blogpostcard';
+import CardGrid from '@/components/cardGrid/CardGrid';
 import PageHeader from '@/components/header/pageHeader';
 import BackgroundImage from '@/components/backgroundImage/BackgroundImage';
 import { getBlogPosts } from '@/lib/posts';

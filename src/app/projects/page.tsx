@@ -6,7 +6,7 @@ import BackgroundImage from '@/components/backgroundImage/BackgroundImage';
 import { Metadata } from 'next';
 import { ProjectsInfo } from '@/lib/interfaces';
 import projectabstract from '@/assets/images/projectabstract.webp'
-import ProjectGallery from '@/components/blogposts/ProjectGallery';
+import ProjectGallery from '@/components/blogProjects/ProjectGallery';
 
 export const metadata: Metadata = {
     title: 'Projects page',

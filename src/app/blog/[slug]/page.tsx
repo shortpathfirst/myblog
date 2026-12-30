@@ -1,7 +1,7 @@
 
 import { notFound } from 'next/navigation'
 import { getBlogPosts } from '@/lib/posts'
-import BlogPostHeader from '@/components/blogposts/blogPostHeader'
+import BlogPostHeader from '@/components/blogPostHeader/blogPostHeader'
 import styles from '@/styles/mdx.module.css'
 import ProgressBar from '@/components/progressbar/progressBar'
 

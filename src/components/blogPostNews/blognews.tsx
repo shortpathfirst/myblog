@@ -4,8 +4,8 @@ import styles from './blognews.module.css'
 import Link from 'next/link';
 import PageHeader from '../header/pageHeader';
 import BackgroundImage from '../backgroundImage/BackgroundImage';
-import BlogPostCard from './blogpostcard';
-import CardGrid from './CardGrid';
+import BlogPostCard from '../blogPostCard/blogpostcard';
+import CardGrid from '../cardGrid/CardGrid';
 import headerbackground from '@/assets/images/headerbackground.webp'
 import default_thumb from '@/assets/default_thumb.png'
 

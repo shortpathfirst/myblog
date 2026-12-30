@@ -2,8 +2,8 @@
 
 import { useState } from 'react'
 import { FiGrid, FiList } from 'react-icons/fi'
-import BlogPostCard from './blogpostcard'
-import CardGrid from './CardGrid'
+import BlogPostCard from '../blogPostCard/blogpostcard'
+import CardGrid from '../cardGrid/CardGrid'
 import { ProjectsInfo } from '@/lib/interfaces'
 import styles from './ProjectGallery.module.css'
 import default_thumb2 from '@/assets/default_thumb2.png'
