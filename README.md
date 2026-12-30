@@ -29,13 +29,20 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 # Design
 ## Color Palette
+<p style="background-image:linear-gradient(  in oklch to right,#588ef3,#cd3232)"> Oklch Palette </p>
 
-| Swatch | Role | Color |
-| :---: | --- | --- |
-| ![#fafafa](https://img.shields.io/badge/-%20-fafafa?style=flat-square) | Background | `#fafafa` |
+**Walk the hue wheel to pick distinct, harmonious stops**
+
+
+
+|                                 Swatch                                 | Role                  | Color     | OKLCH                   | Color Name  |
+| :--------------------------------------------------------------------: | --------------------- | --------- | ----------------------- | ----------- |
+| ![#fafafa](https://img.shields.io/badge/-%20-fafafa?style=flat-square) | Background            | `#fafafa` |                         | white       |
 | ![#dfeaf8](https://img.shields.io/badge/-%20-dfeaf8?style=flat-square) | Navigation/background | `#dfeaf8` |
-| ![#588ef3](https://img.shields.io/badge/-%20-588ef3?style=flat-square) | Blog | `#588ef3` |
-| ![#cd3232](https://img.shields.io/badge/-%20-cd3232?style=flat-square) | Projects | `#cd3232` |
+| ![#588ef3](https://img.shields.io/badge/-%20-588ef3?style=flat-square) | Blog                  | `#588ef3` | `oklch(0.65 0.165 262)` | azure blue  |
+| ![#cd3232](https://img.shields.io/badge/-%20-cd3232?style=flat-square) | Projects              | `#cd3232` | `oklch(0.56 0.194 27)`    | crimson red |
+
+
 
 
 
@@ -61,27 +68,7 @@ src/
 
 ```
 ## MDX
-```tsx
- let post = getBlogPosts().find((post) => post.slug === params.slug)
 
-function getMDXFiles(dir) {}
-
-function readMDXFile(filePath) {}
-
-export async function compileMDX(source: string) {
-  return await serialize(source, {
-    mdxOptions: {
-      remarkPlugins: [],
-      rehypePlugins: [
-        rehypeSlug,
-        rehypeAutolinkHeadings,
-        [rehypePrettyCode, { theme: 'github-dark' }],
-      ],
-      format: 'mdx',
-    },
-  });
-}
-```
 ```bash
 npm install next-mdx-remote
 ```
@@ -98,14 +85,14 @@ npm install next-mdx-remote
 
 Plugins used in [posts.ts](src/lib/posts.ts):
 
-| Plugin | Type | Role |
-| ------ | ---- | ---- |
-| `remark-gfm` | remark | GitHub-flavored Markdown: tables, strikethrough, task lists, autolinks |
-| `remark-math` | remark | Parses `$…$` / `$$…$$` math syntax into mdast nodes |
-| `rehype-katex` | rehype | Renders parsed math nodes to KaTeX HTML |
-| `rehype-slug` | rehype | Adds `id` slugs to headings |
-| `rehype-pretty-code` | rehype | Syntax highlighting for code blocks (`github-dark` theme) |
-| `rehype-autolink-headings` | rehype | Wraps headings in anchor links (`behavior: 'wrap'`) |
+| Plugin                     | Type   | Role                                                                   |
+| -------------------------- | ------ | ---------------------------------------------------------------------- |
+| `remark-gfm`               | remark | GitHub-flavored Markdown: tables, strikethrough, task lists, autolinks |
+| `remark-math`              | remark | Parses `$…$` / `$$…$$` math syntax into mdast nodes                    |
+| `rehype-katex`             | rehype | Renders parsed math nodes to KaTeX HTML                                |
+| `rehype-slug`              | rehype | Adds `id` slugs to headings                                            |
+| `rehype-pretty-code`       | rehype | Syntax highlighting for code blocks (`github-dark` theme)              |
+| `rehype-autolink-headings` | rehype | Wraps headings in anchor links (`behavior: 'wrap'`)                    |
 
 - **Code Highlight** using `rehype-pretty-code`
 - **Frontmatter** parsed via `next-mdx-remote`'s `parseFrontmatter: true`
