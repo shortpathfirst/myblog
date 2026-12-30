@@ -61,51 +61,16 @@
     outline-offset: 2px;
 }
 
-.projectContainer {
-    --grid-margin: 16px;
-    width: calc(100% - 2 * var(--grid-margin));
-    max-width: 1264px;
-    margin-inline: auto;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-}
-
-.list {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-@media (min-width: 640px) {
-    .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
 @media (min-width: 656px) {
-    .projectContainer,
     .viewToolbar {
         --grid-margin: 24px;
         width: calc(100% - 2 * var(--grid-margin));
     }
-
-    .grid {
-        gap: 1.25rem;
-    }
 }
 
 @media (min-width: 1024px) {
-    .projectContainer,
     .viewToolbar {
         --grid-margin: 32px;
-    }
-
-    .grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 

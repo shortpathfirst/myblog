@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { FiGrid, FiList } from 'react-icons/fi'
 import BlogPostCard from './blogpostcard'
+import CardGrid from './CardGrid'
 import { ProjectsInfo } from '@/lib/interfaces'
 import styles from './ProjectGallery.module.css'
 import default_thumb2 from '@/assets/default_thumb2.png'
@@ -37,7 +38,7 @@ const ProjectGallery = ({ projects }: { projects: ProjectsInfo[] }) => {
                 </div>
             </div>
 
-            <div className={`${styles.projectContainer} ${styles[view]}`}>
+            <CardGrid layout={view}>
                 {projects.map((post) => (
                     <BlogPostCard
                         key={post.metadata.title}
@@ -53,7 +54,7 @@ const ProjectGallery = ({ projects }: { projects: ProjectsInfo[] }) => {
                         layout={view}
                     />
                 ))}
-            </div>
+            </CardGrid>
         </>
     )
 }

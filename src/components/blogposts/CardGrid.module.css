@@ -1,0 +1,47 @@
+.cardContainer {
+    --grid-margin: 12px;
+    gap: 12px;
+    width: calc(100% - 2 * var(--grid-margin));
+    max-width: 1264px;
+    margin-inline: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 360px) {
+    .cardContainer {
+        --grid-margin: 16px;
+        gap: 16px;
+    }
+}
+
+@media (min-width: 640px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 656px) {
+    .cardContainer {
+        --grid-margin: 24px;
+        gap: 20px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cardContainer {
+        --grid-margin: 32px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

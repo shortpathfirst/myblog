@@ -1,10 +1,11 @@
 import React from 'react'
 import { getBlogPosts } from '@/lib/posts';
-import styles from './blogpage.module.css'
+import styles from './blognews.module.css'
 import Link from 'next/link';
 import PageHeader from '../header/pageHeader';
 import BackgroundImage from '../backgroundImage/BackgroundImage';
 import BlogPostCard from './blogpostcard';
+import CardGrid from './CardGrid';
 import headerbackground from '@/assets/images/headerbackground.webp'
 import default_thumb from '@/assets/default_thumb.png'
 
@@ -18,7 +19,7 @@ const BlogNews = async () => {
                 spanColor='#8169eb'>
                 A small section of <span>recent project</span>
             </PageHeader>
-            <div className={styles.cardContainer}>
+            <CardGrid>
                 {
                     blogdata.map((post, i) => (
                         <BlogPostCard
@@ -31,7 +32,7 @@ const BlogNews = async () => {
                         />
                     ))
                 }
-            </div>
+            </CardGrid>
             <Link href={"/blog"}><button className={styles.btn}>Explore more</button></Link>
         </section>
     )

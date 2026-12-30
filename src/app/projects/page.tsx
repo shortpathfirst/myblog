@@ -1,7 +1,6 @@
 
 import React from 'react'
 import { getProjectsData, } from '@/lib/projects';
-import styles from '@/components/blogposts/blogpage.module.css'
 import PageHeader from '@/components/header/pageHeader';
 import BackgroundImage from '@/components/backgroundImage/BackgroundImage';
 import { Metadata } from 'next';
@@ -18,7 +17,7 @@ const Projects = () => {
     const projectsData: ProjectsInfo[] = getProjectsData();
 
     return (
-        <section className={styles.pageSection} data-page="projects">
+        <section data-page="projects">
             <BackgroundImage src={projectabstract} />
             <PageHeader spanColor='var(--card-theme-project-title)'>
                 <span>Project</span> page

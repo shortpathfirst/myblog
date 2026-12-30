@@ -1,7 +1,7 @@
 import default_thumb from '@/assets/default_thumb.png';
 import blogabstract from '@/assets/images/blogabstract.webp';
-import styles from '@/components/blogposts/blogpage.module.css';
 import BlogPostCard from '@/components/blogposts/blogpostcard';
+import CardGrid from '@/components/blogposts/CardGrid';
 import PageHeader from '@/components/header/pageHeader';
 import BackgroundImage from '@/components/backgroundImage/BackgroundImage';
 import { getBlogPosts } from '@/lib/posts';
@@ -16,12 +16,12 @@ const Page = async () => {
     const blogdata = await getBlogPosts()
 
     return (
-        <section className={styles.pageSection} data-page="blog">
+        <section data-page="blog">
             <BackgroundImage src={blogabstract} />
             <PageHeader spanColor='var(--card-theme-post-title)'>
                 <span>Blog</span> page
             </PageHeader>
-            <div className={styles.cardContainer}>
+            <CardGrid>
                 {
                     blogdata.map((post, i) => (
                         <BlogPostCard
@@ -34,7 +34,7 @@ const Page = async () => {
                         />
                     ))
                 }
-            </div>
+            </CardGrid>
         </section>
     )
 }
