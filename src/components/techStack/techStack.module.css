@@ -16,11 +16,14 @@
     display: block;
     width: 100%;
     height: auto;
+    min-height: 0;
+    flex: 1 1 auto;
     aspect-ratio: 1 / 1;
 }
 
 .figureFooter {
     display: flex;
+    flex-shrink: 0;
     align-items: stretch;
     justify-content: space-between;
     width: 100%;
@@ -73,10 +76,20 @@
 /* Tech Figure */
 .techFigure {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+    max-height: 80dvh;
     border-radius: 80px 80px 0 0;
     overflow: hidden;
     cursor: grab;
     background-color: #f4f4f4;
+}
+
+@media (max-width: 640px) {
+    .techFigure {
+        border-radius: 36px 36px 0 0;
+    }
 }
 
 .figureSwitch {
